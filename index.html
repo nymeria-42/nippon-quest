@@ -220,7 +220,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         }
 
         .tab-btn {
-            padding: 6px 14px;
+            padding: 6px 12px;
             border-radius: 999px;
             border: 2px solid transparent;
             transition: all 0.2s ease;
@@ -533,11 +533,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div class="flex items-center gap-0.5">
                 <button id="theme-btn" onclick="toggleTheme()" class="tab-btn text-base" style="padding: 6px 8px;" title="Alternar modo claro/escuro">🌙</button>
                 <button onclick="window.print()" class="tab-btn text-base" style="padding: 6px 8px;" title="Imprimir o roteiro numa página (ou salvar em PDF)">🖨️</button>
-                <button id="menu-toggle" onclick="toggleMobileMenu()" aria-expanded="false" class="md:hidden flex items-center gap-1.5 text-xs font-bold border-2 border-gray-800 rounded-full px-3 py-1.5 ml-1 whitespace-nowrap">☰ <span id="menu-current" class="max-w-[6.5rem] truncate">Visão Geral</span></button>
+                <button id="menu-toggle" onclick="toggleMobileMenu()" aria-expanded="false" class="xl:hidden flex items-center gap-1.5 text-xs font-bold border-2 border-gray-800 rounded-full px-3 py-1.5 ml-1 whitespace-nowrap">☰ <span id="menu-current" class="max-w-[6.5rem] truncate">Visão Geral</span></button>
             </div>
         </div>
-        <div id="tab-bar" class="hidden md:flex flex-wrap justify-center gap-1.5 max-w-6xl mx-auto px-6 pb-3 text-[11px] font-bold text-gray-500"></div>
-        <div id="mobile-menu" class="hidden md:hidden grid grid-cols-2 gap-2 px-4 pb-4 text-xs font-bold text-gray-600"></div>
+        <!-- Com 10 abas, a linha única só cabe a partir de 1280 px; abaixo disso vale o menu ☰ -->
+        <div id="tab-bar" class="hidden xl:flex flex-nowrap justify-center gap-1.5 max-w-7xl mx-auto px-6 pb-3 text-[11px] font-bold text-gray-500"></div>
+        <div id="mobile-menu" class="hidden xl:hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 max-w-6xl mx-auto px-4 pb-4 text-xs font-bold text-gray-600"></div>
     </nav>
 
     <main class="max-w-6xl mx-auto px-6 py-8">
@@ -1501,13 +1502,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </div>
             <img id="foto-modal-img" alt="" class="w-full max-h-[68vh] object-contain rounded-xl bg-gray-100">
             <p id="foto-modal-carregando" class="hidden text-[11px] text-gray-400 mt-1">Carregando a versão grande...</p>
-            <div class="flex flex-wrap gap-2 mt-3">
+            <div id="foto-modal-editar" class="flex flex-wrap gap-2 mt-3">
                 <input id="foto-modal-legenda" type="text" placeholder="Legenda (ex.: o veadinho que roubou o mapa)" onkeydown="if (event.key === 'Enter') salvarLegenda()" class="flex-1 min-w-[12rem] bg-white border-2 border-gray-800 rounded-xl p-2 text-sm focus:outline-none focus:border-pink-500">
                 <button onclick="salvarLegenda()" class="bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold rounded-full px-4 py-2">Salvar legenda</button>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
                 <a id="foto-modal-baixar" href="#" download class="text-xs font-bold text-pink-600 underline">⬇️ Baixar</a>
-                <button onclick="apagarFoto()" class="text-xs font-bold text-gray-500 hover:text-red-600">🗑️ Apagar foto</button>
+                <button id="foto-modal-apagar" onclick="apagarFoto()" class="text-xs font-bold text-gray-500 hover:text-red-600">🗑️ Apagar foto</button>
             </div>
         </div>
     </div>
@@ -1850,7 +1851,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         const itineraryData = [
             { day: 1, date: "21/11", city: "tokyo", title: "Chegada em Tóquio", activities: ["Pouso em Haneda às 20h", "Check-in: APA Kuramae", "Descanso ou passeio leve em Asakusa"], icon: "🛬", hotel: "APA Kuramae", details: "Do avião até a catraca do trem costuma levar de 45 min a 1h (imigração, malas e alfândega), menos se o Visit Japan Web estiver preenchido. No desembarque, ativem o e-SIM e saquem ienes no 7-Eleven. Se a fila das máquinas do Welcome Suica (perto da entrada do monotrilho) estiver curta, comprem o de cada uma e carreguem uns ¥15.000 com cartão de crédito; se estiver longa, deixem pro dia seguinte. Pro hotel não precisa comprar nada: cada uma encosta o próprio cartão de crédito por aproximação na catraca da Keikyu e de novo na saída em Kuramae (se o cartão for recusado, a máquina da Keikyu ao lado vende a passagem de papel em dinheiro, uns ¥600). O trem direto segue pela linha Asakusa até Kuramae em uns 40 min (nos outros, troquem em Sengakuji), e o hotel fica a uns 4 min a pé da saída A2: devem chegar entre 21h45 e 22h. O último trem direto passa antes das 23h; se o voo atrasar muito, confiram no Google Maps e, sem trem, o plano B é táxi. O Senso-ji iluminado à noite, a 10 min a pé, é um primeiro passeio tranquilo." },
             { day: 2, date: "22/11", city: "tokyo", title: "Pandas, Capivaras & Ikebukuro", activities: ["Zoo Ueno (Pandas Vermelhos!)", "Mipig Cafe Asakusa (mini porquinhos)", "Cafe Capyba Asakusa (capivaras)", "Gashapon Dept Store (Sunshine City)", "Pokemon Center Mega Tokyo", "Noite: TCG Bar FUN (drink da carta)"], icon: "🐾", hotel: "APA Kuramae", details: "Antes de tudo, troquem o voucher do Tokyo Subway Ticket numa máquina com o símbolo \"QR Code\", numa das estações listadas no voucher (o trecho até lá dá pra pagar encostando o cartão de crédito). As 72h começam na primeira catraca. Se ainda não tiverem Suica, comprem o comum na máquina da estação JR Ueno, em dinheiro. O Zoo de Ueno não precisa de reserva: ingresso de ¥600 na bilheteria, das 9h30 às 17h (última entrada às 16h), e só fecha às segundas. Os pandas-gigantes voltaram pra China no começo de 2026, mas os pandas-vermelhos continuam lá. Ueno e Asakusa ficam a 5 min de metrô (linha Ginza) e pertinho do hotel, então façam os dois cafés logo depois do zoo e deixem Ikebukuro pra tarde. Os dois cafés exigem reserva: o Mipig só pelo site oficial (sessões de 25 ou 55 min), e o Capyba pelo TableCheck, com agenda aberta 2 semanas antes (cheguem 10 min antes e peçam 1 bebida por pessoa). O Mipig barra quem esteve nas últimas 48h num país com peste suína africana: o Brasil não está na lista, mas se a conexão de vocês passar por Alemanha, Itália, Coreia do Sul, China, Tailândia ou Singapura, o Mipig só pode ser a partir de 24/11. Ikebukuro é gigante! A Gashapon Department Store fica no 3º andar do Sunshine City World Import Mart Building. Leve moedas de 100 ienes! Pra fechar a noite, o TCG Bar FUN fica em Okachimachi, no caminho de volta pro hotel (uns 20 min de Ikebukuro pela linha JR Yamanote). Reservem pelo TableCheck, porque domingo enche, e levem uma carta especial de casa: o bartender cria um drink inspirado nela (¥2.000 + ¥550 de entrada). Pedidos do drink especial até as 22h." },
-            { day: 3, date: "23/11", city: "tokyo", title: "Cultura Jovem & Sushi", activities: ["Harajuku e Shibuya Crossing", "Uobei Sushi (Pedido Expresso)", "Toyokawa Inari Betsuin", "Nintendo Tokyo Store"], icon: "🏙️", hotel: "APA Kuramae", details: "Hoje é feriado no Japão (Dia de Ação de Graças ao Trabalho): Harajuku e Shibuya ficam cheios, então comecem pela Takeshita-dori antes das 11h e deixem o cruzamento de Shibuya pro fim da tarde, quando as luzes acendem. Em Shibuya, visite a Parco (6º andar) para ver a Nintendo Store e o Jump Shop no mesmo local." },
+            { day: 3, date: "23/11", city: "tokyo", title: "Cultura Jovem & Sushi", activities: ["Harajuku e Shibuya Crossing", "Uobei Sushi (Pedido Expresso)", "Tower Records Shibuya", "Nintendo Tokyo Store", "Toyokawa Inari Betsuin"], icon: "🏙️", hotel: "APA Kuramae", details: "Hoje é feriado no Japão (Dia de Ação de Graças ao Trabalho): Harajuku e Shibuya ficam cheios, então comecem pela Takeshita-dori antes das 11h e deixem o cruzamento de Shibuya pro fim da tarde, quando as luzes acendem. Em Shibuya, visite a Parco (6º andar) para ver a Nintendo Store e o Jump Shop no mesmo local. A Tower Records fica a uns 5 minutos a pé do cruzamento: são vários andares de CDs, vinis e produtos de J-pop, anime e games, quase sempre com alguma exposição temática." },
             { day: 4, date: "24/11", city: "tokyo", title: "Magia & Monstros", activities: ["Warner Bros Studio Tour", "Shinjuku Godzilla", "Artnia (Square Enix)"], icon: "🪄", hotel: "APA Kuramae", details: "Dia útil, de propósito: o Studio Tour fica bem mais tranquilo que no feriado de ontem. A linha Oedo vai direto da estação Kuramae até Toshimaen (uns 40 min, coberta pelo Tokyo Subway Ticket) e depois até Shinjuku. O Studio Tour do Harry Potter leva de 3 a 4 horas de caminhada intensa. Use um calçado muito confortável. O Artnia não aceita reserva no dia a dia: é por ordem de chegada, com senha quando enche (só eventos especiais de colaboração pedem reserva)." },
             { day: 5, date: "25/11", city: "tokyo", title: "Tokyo Disneyland", activities: ["Tokyo Disneyland (A Bela e a Fera)", "Parada Temática de Natal", "Balde de pipoca temático"], icon: "🎡", hotel: "APA Kuramae", details: "Tentem o Premier Access para A Bela e a Fera logo que passarem a catraca. O parque funciona das 9h às 21h, e hoje dá pra ficar até o fim. As compras grandes de Disney ficam melhor hoje: amanhã cedo elas seguem na mala despachada pra Quioto." },
             { day: 6, date: "26/11", city: "tokyo", title: "DisneySea & Partida p/ Nagoia", activities: ["Check-out + despacho de malas p/ Quioto", "Tokyo DisneySea (Fantasy Springs)", "Exploração cênica do parque", "Noite: Shinkansen para Nagoia"], icon: "🌊", hotel: "Sanco Inn Annex", details: "Hoje vocês estão só de mochila: deixem num armário (coin locker) na estação Maihama e evitem compras volumosas. Cheguem pelo menos 1h antes da abertura pra agendar as atrações concorridas no app (Standby Pass), principalmente Fantasy Springs. Os últimos Nozomi saem de Tóquio por volta das 21h–21h30, e do DisneySea o caminho é mais longo: monotrilho Disney Resort Line até Maihama, linha JR Keiyo até a Tokyo Station (~15 min) e mais uns 15 min de caminhada interna até o Shinkansen. Saiam do parque até umas 19h30 e mirem num trem das 20h30–21h. O show noturno Believe! Sea of Dreams pode cair nesse horário: confiram no app e decidam se vale. Comprem o Shinkansen com assento reservado antes (app smartEX) e confiram o último horário da data. Chegando em Nagoia lá pelas 22h30, o hotel fica colado na estação." },
@@ -2784,6 +2785,7 @@ COMO RESPONDER:
             "Uobei Sushi (Pedido Expresso)": "Uobei Shibuya Dogenzaka",
             "Toyokawa Inari Betsuin": "Toyokawa Inari Tokyo Betsuin, Akasaka",
             "Nintendo Tokyo Store": "Nintendo TOKYO, Shibuya PARCO",
+            "Tower Records Shibuya": "TOWER RECORDS Shibuya, Jinnan, Shibuya",
             "Tokyo Disneyland (A Bela e a Fera)": "Tokyo Disneyland",
             "Tokyo DisneySea (Fantasy Springs)": "Tokyo DisneySea",
             "Noite: Shinkansen para Nagoia": "Tokyo Station",
@@ -4162,21 +4164,20 @@ COMO RESPONDER:
             return fbIniciando;
         }
 
+        // Qualquer pessoa vê as fotos (se as regras liberarem a leitura); enviar, editar e apagar
+        // continuam só pras contas da viagem. Reassina a cada login, porque a permissão pode mudar
         function assinarFotos() {
             if (fotosUnsub) { fotosUnsub(); fotosUnsub = null; }
-            fotos = [];
-            if (fbUser) {
-                const { fsM, db } = fb;
-                fotosUnsub = fsM.onSnapshot(fsM.query(fsM.collection(db, 'fotos'), fsM.orderBy('criadoEm')), snap => {
-                    albumErro = null;
-                    fotos = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }));
-                    renderAlbum();
-                }, err => {
-                    albumErro = err && err.code === 'permission-denied' ? 'sem-permissao' : (err && err.message) || 'erro';
-                    fotos = [];
-                    renderAlbum();
-                });
-            }
+            const { fsM, db } = fb;
+            fotosUnsub = fsM.onSnapshot(fsM.query(fsM.collection(db, 'fotos'), fsM.orderBy('criadoEm')), snap => {
+                albumErro = null;
+                fotos = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }));
+                renderAlbum();
+            }, err => {
+                albumErro = err && err.code === 'permission-denied' ? 'sem-permissao' : (err && err.message) || 'erro';
+                fotos = [];
+                renderAlbum();
+            });
             renderAlbum();
         }
 
@@ -4224,11 +4225,13 @@ COMO RESPONDER:
             envio = { total: envio.total - envio.feitas + arquivos.length, feitas: 0 };
             renderAlbum();
             let falhas = 0;
+            let semPermissao = false;
             for (const arq of arquivos) {
                 try {
                     await enviarFoto(arq, dia);
                 } catch (e) {
                     falhas++;
+                    if (e && e.code === 'permission-denied') { semPermissao = true; break; }
                     console.error('Falha ao enviar foto', e);
                 }
                 envio.feitas++;
@@ -4236,7 +4239,8 @@ COMO RESPONDER:
             }
             envio = { total: 0, feitas: 0 };
             renderAlbum();
-            if (falhas) mostrarToast(`${falhas} foto(s) não subiram. Confiram a internet e tentem de novo.`);
+            if (semPermissao) mostrarToast(`A conta ${fbUser.email} não pode adicionar fotos: ela não está nas regras do Firestore.`);
+            else if (falhas) mostrarToast(`${falhas} foto(s) não subiram. Confiram a internet e tentem de novo.`);
             else totoroSay(null, arquivos.length > 1 ? `${arquivos.length} fotos novas no álbum! 📸` : 'Que foto linda! 📸');
         }
 
@@ -4298,7 +4302,7 @@ COMO RESPONDER:
                 el.innerHTML = '<p class="text-sm text-gray-500">Carregando o álbum...</p>';
             } else if (!fbUser) {
                 el.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3">
-                    <p class="text-sm text-gray-600">Entrem com a conta Google de vocês pra ver e adicionar fotos. Só as duas contas da viagem têm acesso.</p>
+                    <p class="text-sm text-gray-600">${albumErro === 'sem-permissao' ? 'Entrem com a conta Google pra ver as fotos.' : 'Qualquer pessoa com o link vê as fotos. Pra adicionar, entrem com a conta Google da viagem.'}</p>
                     <button onclick="entrarAlbum()" class="text-sm font-bold bg-gray-800 text-white rounded-full px-5 py-2">Entrar com Google</button>
                 </div>`;
             } else if (albumErro === 'sem-permissao') {
@@ -4315,7 +4319,7 @@ COMO RESPONDER:
         function renderAlbumDias() {
             const el = document.getElementById('album-dias');
             if (!el) return;
-            if (!fbUser || albumErro === 'sem-permissao') { el.innerHTML = ''; return; }
+            if (!fb || albumErro === 'sem-permissao') { el.innerHTML = ''; return; }
             if (!fotos.length) {
                 el.innerHTML = '<p class="text-sm text-gray-500 text-center py-10">Nenhuma foto ainda. A primeira vai ser especial! 🍃</p>';
                 return;
@@ -4359,6 +4363,9 @@ COMO RESPONDER:
             const img = document.getElementById('foto-modal-img');
             img.src = f.thumb;
             document.getElementById('foto-modal-legenda').value = f.legenda || '';
+            // Visitante só vê; legenda e apagar ficam pra quem está logada
+            document.getElementById('foto-modal-editar').classList.toggle('hidden', !fbUser);
+            document.getElementById('foto-modal-apagar').classList.toggle('hidden', !fbUser);
             const baixar = document.getElementById('foto-modal-baixar');
             baixar.href = f.thumb;
             baixar.download = `nippon-quest-${f.dia.replace('/', '-')}-${f.id}.jpg`;
