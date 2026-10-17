@@ -2359,6 +2359,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             window.scrollTo({ top: 0, behavior: 'smooth' });
             totoroSay(tabId);
             playCameo(tabId);
+            if (tabId === 'album') assinarAlbum();
         }
 
         function renderItinerary(filter = 'all') {
@@ -2397,6 +2398,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
                         </div>
                     </details>
                 `;
+            });
+            // As fotos de um dia só são buscadas quando o cartão dele é aberto
+            grid.querySelectorAll('details[data-date]').forEach(det => {
+                det.addEventListener('toggle', () => { if (det.open) assinarDia(det.dataset.date); });
             });
             renderFotoStrips();
         }
@@ -3506,6 +3511,7 @@ COMO RESPONDER:
                 </div>
                 <div data-fotos-dia="${d.date}" class="flex flex-wrap gap-2 mt-4 empty:hidden"></div>
                 ${todayIdx === null ? '<p class="text-[11px] text-gray-400 mt-4">Prévia: de 21/11 a 07/12 este cartão liga sozinho e abre no dia certo. Usem ‹ › pra passear pelo roteiro.</p>' : ''}`;
+            assinarDia(d.date);
             renderFotoStrips();
         }
 
@@ -4153,7 +4159,7 @@ COMO RESPONDER:
                 // Cache local: as miniaturas abrem sem internet e envios feitos offline sobem depois
                 try { db = fsM.initializeFirestore(app, { localCache: fsM.persistentLocalCache() }); } catch (e) { db = fsM.getFirestore(app); }
                 fb = { authM, fsM, auth, db };
-                authM.onAuthStateChanged(auth, u => { fbUser = u; albumErro = null; assinarFotos(); });
+                authM.onAuthStateChanged(auth, u => { fbUser = u; albumErro = null; reassinarTudo(); });
                 authM.getRedirectResult(auth).catch(() => {});
             })().catch(e => {
                 fbIniciando = null;
@@ -4165,20 +4171,60 @@ COMO RESPONDER:
         }
 
         // Qualquer pessoa vê as fotos (se as regras liberarem a leitura); enviar, editar e apagar
-        // continuam só pras contas da viagem. Reassina a cada login, porque a permissão pode mudar
-        function assinarFotos() {
-            if (fotosUnsub) { fotosUnsub(); fotosUnsub = null; }
+        // continuam só pras contas da viagem.
+        // Pra economizar a cota grátis (leituras e tráfego), nada carrega ao abrir o guia: a aba
+        // Álbum busca todas as fotos, e o cartão Hoje e cada dia aberto do Itinerário buscam só as do dia
+        let querAlbum = false;
+        let albumCarregado = false;
+        const diasPedidos = new Set();
+        const diaUnsubs = {};
+        const fotosDia = {};
+
+        const lerFotos = snap => snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }));
+        const erroLeitura = err => { albumErro = err && err.code === 'permission-denied' ? 'sem-permissao' : (err && err.message) || 'erro'; renderAlbum(); };
+
+        function assinarAlbum() {
+            querAlbum = true;
+            if (!fb) { initAlbum().catch(() => {}); renderAlbum(); return; }
+            if (fotosUnsub) return;
             const { fsM, db } = fb;
             fotosUnsub = fsM.onSnapshot(fsM.query(fsM.collection(db, 'fotos'), fsM.orderBy('criadoEm')), snap => {
                 albumErro = null;
-                fotos = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }));
+                albumCarregado = true;
+                fotos = lerFotos(snap);
                 renderAlbum();
-            }, err => {
-                albumErro = err && err.code === 'permission-denied' ? 'sem-permissao' : (err && err.message) || 'erro';
-                fotos = [];
-                renderAlbum();
-            });
+            }, err => { albumCarregado = false; fotos = []; fotosUnsub = null; erroLeitura(err); });
             renderAlbum();
+        }
+
+        // Só as fotos de um dia (sem ordenar no servidor: dispensa criar índice no Firestore)
+        function assinarDia(dia) {
+            diasPedidos.add(dia);
+            if (!fb) { initAlbum().catch(() => {}); return; }
+            if (albumCarregado || diaUnsubs[dia]) return;
+            const { fsM, db } = fb;
+            diaUnsubs[dia] = fsM.onSnapshot(fsM.query(fsM.collection(db, 'fotos'), fsM.where('dia', '==', dia)), snap => {
+                fotosDia[dia] = lerFotos(snap).sort((a, b) => (a.criadoEm?.toMillis?.() || 0) - (b.criadoEm?.toMillis?.() || 0));
+                renderFotoStrips();
+            }, err => { delete diaUnsubs[dia]; erroLeitura(err); });
+        }
+
+        // No login (ou logout) a permissão pode mudar: refaz só o que já foi pedido
+        function reassinarTudo() {
+            if (fotosUnsub) { fotosUnsub(); fotosUnsub = null; }
+            Object.keys(diaUnsubs).forEach(d => { diaUnsubs[d](); delete diaUnsubs[d]; });
+            albumCarregado = false;
+            if (querAlbum) assinarAlbum();
+            diasPedidos.forEach(assinarDia);
+            renderAlbum();
+        }
+
+        function fotosDoDia(dia) {
+            return albumCarregado ? fotos.filter(f => f.dia === dia) : (fotosDia[dia] || []);
+        }
+
+        function acharFoto(id) {
+            return fotos.find(f => f.id === id) || Object.values(fotosDia).flat().find(f => f.id === id);
         }
 
         async function entrarAlbum() {
@@ -4320,6 +4366,10 @@ COMO RESPONDER:
             const el = document.getElementById('album-dias');
             if (!el) return;
             if (!fb || albumErro === 'sem-permissao') { el.innerHTML = ''; return; }
+            if (!albumCarregado) {
+                el.innerHTML = albumErro ? '' : '<p class="text-sm text-gray-500 text-center py-10">Carregando as fotos...</p>';
+                return;
+            }
             if (!fotos.length) {
                 el.innerHTML = '<p class="text-sm text-gray-500 text-center py-10">Nenhuma foto ainda. A primeira vai ser especial! 🍃</p>';
                 return;
@@ -4341,7 +4391,7 @@ COMO RESPONDER:
         // Miniaturas do dia no cartão Hoje e nos cartões do Itinerário
         function renderFotoStrips() {
             document.querySelectorAll('[data-fotos-dia]').forEach(box => {
-                const doDia = fotos.filter(f => f.dia === box.dataset.fotosDia);
+                const doDia = fotosDoDia(box.dataset.fotosDia);
                 box.innerHTML = doDia.slice(-6).map(f => `<img src="${f.thumb}" alt="" class="foto-mini" loading="lazy" onclick="event.stopPropagation(); abrirFoto('${f.id}')">`).join('')
                     + (doDia.length > 6 ? `<button onclick="switchTab('album')" class="text-[11px] font-bold text-pink-600 underline">+${doDia.length - 6}</button>` : '');
             });
@@ -4354,7 +4404,7 @@ COMO RESPONDER:
         }
 
         async function abrirFoto(id) {
-            const f = fotos.find(x => x.id === id);
+            const f = acharFoto(id);
             if (!f) return;
             fotoAberta = f;
             const d = itineraryData.find(x => x.date === f.dia);
@@ -4436,7 +4486,6 @@ COMO RESPONDER:
             }, 1200);
             renderItinerary();
             renderAlbum();
-            setTimeout(() => initAlbum().catch(() => {}), 1500);
             renderGuideLists();
             renderReservations();
             renderWishlist();
