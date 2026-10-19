@@ -411,7 +411,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             78% { transform: translateX(0) scaleX(-1) rotate(0); }
             100% { transform: translateX(105%) scaleX(-1); }
         }
-        /* Naruto: sobe do rodapé tomando lamen na aba Loot & Sabores; no sorteador, entra com um pulinho */
+        /* Naruto: sobe do rodapé tomando lamen na aba Compras & Comida; no sorteador, entra com um pulinho */
         #cameo-naruto { position: fixed; bottom: 0; left: 50%; width: 110px; margin-left: -55px; z-index: 45; pointer-events: none; transform: translateY(110%); }
         @media (max-width: 768px) { #cameo-naruto { width: 90px; margin-left: -45px; } }
         #cameo-naruto.ativo { animation: naruto-sobe 3.2s ease-in-out forwards; }
@@ -526,6 +526,17 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #print-itinerary .cidade { color: #d6216f; font-weight: 700; white-space: nowrap; }
             #print-itinerary .hotel { color: #555; white-space: nowrap; }
             #print-itinerary .rodape { font-size: 7pt; color: #555; margin-top: 2mm; }
+            /* Página 2: os hotéis em letra grande, pra mostrar ao taxista */
+            #print-itinerary .pg-hoteis { break-before: page; }
+            #print-itinerary h2 { font-size: 14pt; font-weight: 800; margin: 0 0 1mm; }
+            #print-itinerary h2 span { font-size: 9pt; font-weight: 400; color: #555; }
+            #print-itinerary .pedido { font-family: 'Noto Sans JP', sans-serif; font-size: 13pt; font-weight: 700; margin: 0 0 3mm; }
+            #print-itinerary .pedido span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 8pt; font-weight: 400; color: #555; margin-left: 3mm; }
+            #print-itinerary .hotel-bloco { border-top: 0.5pt solid #ccc; padding: 2.2mm 0; break-inside: avoid; }
+            #print-itinerary .hotel-bloco p { margin: 0; }
+            #print-itinerary .noites { font-size: 8.5pt; color: #d6216f; font-weight: 700; }
+            #print-itinerary .jp { font-family: 'Noto Sans JP', sans-serif; font-size: 17pt; font-weight: 900; line-height: 1.3; }
+            #print-itinerary .jp.end { font-size: 13pt; font-weight: 700; }
         }
     </style>
 </head>
@@ -540,7 +551,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </button>
             <div class="flex items-center gap-0.5">
                 <button id="theme-btn" onclick="toggleTheme()" class="tab-btn text-base" style="padding: 6px 8px;" title="Alternar modo claro/escuro">🌙</button>
-                <button onclick="window.print()" class="tab-btn text-base" style="padding: 6px 8px;" title="Imprimir o roteiro numa página (ou salvar em PDF)">🖨️</button>
+                <button onclick="window.print()" class="tab-btn text-base" style="padding: 6px 8px;" title="Imprimir o roteiro e os endereços dos hotéis (ou salvar em PDF)">🖨️</button>
                 <button id="menu-toggle" onclick="toggleMobileMenu()" aria-expanded="false" class="xl:hidden flex items-center gap-1.5 text-xs font-bold border-2 border-gray-800 rounded-full px-3 py-1.5 ml-1 whitespace-nowrap">☰ <span id="menu-current" class="max-w-[6.5rem] truncate">Visão Geral</span></button>
             </div>
         </div>
@@ -847,19 +858,28 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
         </section>
 
-        <!-- SECTION: LOOT & SABORES (AGORA 100% ORGANIZADO!) -->
+        <!-- SECTION: COMPRAS & COMIDA (id "loot" mantido: as marcações salvas usam esse nome) -->
         <section id="loot" class="tab-content hidden">
             <p class="eyebrow">戦利品 // Loot</p>
-            <h2 class="text-3xl font-black tracking-tight text-gray-800 mb-8">Checklist: Japão Exclusivo</h2>
+            <h2 class="text-3xl font-black tracking-tight text-gray-800 mb-4">Compras & Comida</h2>
+            <!-- Atalhos pra cada parte da aba (a página é longa e o tax-free fica lá no fim) -->
+            <div class="no-print flex flex-wrap gap-2 mb-8">
+                <button onclick="irPara('sec-taxfree')" class="text-xs font-bold bg-green-600 hover:bg-green-500 text-white rounded-full px-3 py-1.5">🧾 Tax-free</button>
+                <button onclick="irPara('sec-wishlist')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">🎯 Wishlist</button>
+                <button onclick="irPara('sec-geek')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">🃏 Caça geek</button>
+                <button onclick="irPara('sec-comer')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">🎲 O que comer</button>
+                <button onclick="irPara('sec-redes')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">🏪 Redes</button>
+                <button onclick="irPara('sec-diario')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">🍱 Diário</button>
+            </div>
 
-            <div class="pop bg-white p-6 md:p-8 mb-8">
+            <div id="sec-comer" class="scroll-mt-24 pop bg-white p-6 md:p-8 mb-8">
                 <h3 class="text-xl font-bold mb-1 text-pink-600 flex items-center gap-2"><span>🎲</span> O que comer agora?</h3>
                 <p class="text-xs text-gray-500 mb-4">Sorteia uma ideia do Diário Gastronômico (as que vocês ainda não provaram aparecem mais) e das especialidades da cidade, dentro dos ¥3.000 por dia. Também fica no Totoro, no botão 🍙 Comer.</p>
                 <div data-food-picker></div>
             </div>
 
             <!-- REDES DE COMIDA: as baratas e famosas que aparecem em todo canto -->
-            <div class="pop bg-white p-6 md:p-8 mb-8">
+            <div id="sec-redes" class="scroll-mt-24 pop bg-white p-6 md:p-8 mb-8">
                 <h3 class="text-xl font-bold mb-1 text-orange-600 flex items-center gap-2"><span>🏪</span> Redes famosas (e baratas)</h3>
                 <p class="text-xs text-gray-500 mb-5">Estão em todo canto, têm cardápio com foto e cabem fácil nos ¥3.000 por dia. O nome em japonês é o que aparece na fachada. "Achar perto" usa a cidade escolhida no sorteador acima (ou a localização de vocês).</p>
                 <div id="chain-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -868,7 +888,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div class="grid lg:grid-cols-2 gap-8">
                 
                 <!-- CHECKLIST DE COMIDAS SUPER ORGANIZADO -->
-                <div class="pop bg-white p-8 flex flex-col h-full">
+                <div id="sec-diario" class="scroll-mt-24 pop bg-white p-8 flex flex-col h-full">
                     <h3 class="text-xl font-bold mb-6 text-blue-600 flex items-center gap-2">
                         <span>🍱</span> Diário Gastronômico
                     </h3>
@@ -933,7 +953,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 </div>
 
                 <!-- CHECKLIST GEEK (SEM OS COMANDANTES DE MAGIC) -->
-                <div class="pop bg-white p-8 flex flex-col h-full">
+                <div id="sec-geek" class="scroll-mt-24 pop bg-white p-8 flex flex-col h-full">
                     <h3 class="text-xl font-bold mb-6 text-orange-600 flex items-center gap-2">
                         <span>🃏</span> Caça ao Tesouro (Geek)
                     </h3>
@@ -982,7 +1002,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 </div>
             </div>
             
-            <div class="pop mt-8 bg-white p-8">
+            <div id="sec-wishlist" class="scroll-mt-24 pop mt-8 bg-white p-8">
                 <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
                     <h3 class="text-xl font-bold text-purple-600 flex items-center gap-2">
                         <span>🎯</span> Wishlist
@@ -1012,7 +1032,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </div>
 
             <!-- LISTA DO TAX-FREE: o que mostrar no reembolso do aeroporto -->
-            <div class="pop bg-white p-6 md:p-8 mt-6">
+            <div id="sec-taxfree" class="scroll-mt-24 pop bg-white p-6 md:p-8 mt-6">
                 <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
                     <h3 class="text-xl font-bold text-green-700 flex items-center gap-2"><span>🧾</span> Compras tax-free</h3>
                     <p data-sync-status class="text-[11px] font-bold"></p>
@@ -1031,7 +1051,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         <!-- SECTION: GUIA HUNTER -->
         <section id="guia" class="tab-content hidden">
             <p class="eyebrow">狩り場 // Hunting Grounds</p>
-            <h2 class="text-3xl font-black tracking-tight text-gray-800 mb-8">Diretório de Caça Geek & Lojas</h2>
+            <h2 class="text-3xl font-black tracking-tight text-gray-800 mb-8">Lojas Geek & Fliperamas</h2>
             
             <div class="grid lg:grid-cols-3 gap-8">
                 <div class="pop bg-white p-6">
@@ -1111,98 +1131,105 @@ Check your Browserslist config to be sure that your targets are set up correctly
         <!-- SECTION: DICAS EXTRAS -->
         <section id="dicas" class="tab-content hidden">
             <p class="eyebrow">豆知識 // Pro Tips</p>
-            <h2 class="text-3xl font-black tracking-tight text-gray-800 mb-2">Dicas Extras de Sobrevivência</h2>
-            <p class="text-sm text-gray-500 mb-8">Truques práticos pro dia a dia por lá: dinheiro, trens, caça de cartas e etiqueta.</p>
+            <h2 class="text-3xl font-black tracking-tight text-gray-800 mb-2">Dicas & Frases</h2>
+            <p class="text-sm text-gray-500 mb-4">Truques práticos pro dia a dia por lá, na ordem em que vão precisar: chegada, rotina e passeios.</p>
+            <!-- Atalhos pra cada parte da aba -->
+            <div class="no-print flex flex-wrap gap-2 mb-8">
+                <button onclick="irPara('sec-frases')" class="text-xs font-bold bg-pink-600 hover:bg-pink-500 text-white rounded-full px-3 py-1.5">🗣️ Frases</button>
+                <button onclick="irPara('sec-tamanhos')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">📏 Tamanhos</button>
+                <button onclick="irPara('sec-remedios')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">💊 Remédios</button>
+            </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                <div class="pop bg-white p-6">
-                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">💴</span> Dinheiro & Pagamentos</h3>
-                    <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• Tenham um <strong>Suica físico</strong>: o Welcome Suica nas máquinas de Haneda (se a fila estiver curta) ou o Suica comum em qualquer máquina de estação da JR. Paga trem, metrô, ônibus, konbini e até máquinas de gashapon. Na chegada, o cartão de crédito por aproximação resolve o trem até o hotel. Detalhes em Logística & Malas.</li>
-                        <li>• Saque ienes nos <strong>ATMs do 7-Eleven</strong> (aceitam cartões estrangeiros e têm menu em inglês).</li>
-                        <li>• Levem um <strong>porta-moedas</strong>: o Japão devolve muito troco em moedas, e elas são úteis para gashapon e máquinas de bebida.</li>
-                    </ul>
-                </div>
+            <h3 class="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">🛬 Pra chegar bem</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
 
                 <div class="pop bg-white p-6">
                     <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">📶</span> Internet & Apps</h3>
                     <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• Instale e ative o <strong>e-SIM ainda no Brasil</strong> (Ubigi, Airalo etc.) para já pousar conectada.</li>
-                        <li>• O <strong>Google Maps</strong> mostra plataforma, horário e até o melhor vagão para a baldeação.</li>
-                        <li>• Baixe o pacote offline de japonês no <strong>Google Tradutor</strong>: a câmera traduz cardápios e embalagens na hora.</li>
+                        <li>• Instalem e ativem o <strong>e-SIM ainda no Brasil</strong> (Ubigi, Airalo etc.) pra já pousarem conectadas.</li>
+                        <li>• O <strong>Google Maps</strong> mostra plataforma, horário e até o melhor vagão pra baldeação.</li>
+                        <li>• Baixem o pacote offline de japonês no <strong>Google Tradutor</strong>: a câmera traduz cardápios e embalagens na hora.</li>
                     </ul>
                 </div>
 
                 <div class="pop bg-white p-6">
-                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🃏</span> Caça de Cartas (TCG)</h3>
+                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">💴</span> Dinheiro & Pagamentos</h3>
                     <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• <strong>Compare preços</strong> entre Hareruya, Card Rush, Yellow Submarine e Mandarake: a variação entre lojas vizinhas é grande.</li>
-                        <li>• Cartas em vitrine: <strong>chame o staff</strong>, não tente abrir. Apontar para a carta e mostrar a calculadora do celular resolve qualquer barreira de idioma.</li>
-                        <li>• Levem <strong>deckbox e toploaders</strong> vazios para proteger os achados na volta.</li>
-                        <li>• Muitas lojas de Akihabara abrem só a partir das <strong>11h–12h</strong>: usem a manhã para outros rolês.</li>
-                    </ul>
-                </div>
-
-                <div class="pop bg-white p-6">
-                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🚄</span> Trens & Shinkansen</h3>
-                    <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• Malas com soma das dimensões <strong>acima de 160cm</strong> exigem reserva de assento especial no Shinkansen — com a tática Yamato de vocês, sem estresse.</li>
-                        <li>• No trem: celular no <strong>modo silencioso</strong> e conversas em voz baixa.</li>
-                        <li>• Na plataforma, <strong>fila indiana</strong> nas marcações do chão; deixe sair antes de entrar.</li>
-                    </ul>
-                </div>
-
-                <div class="pop bg-white p-6">
-                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🎢</span> Dias de Parque</h3>
-                    <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• <strong>Powerbank é obrigatório</strong>: os apps dos parques drenam a bateria rapidinho.</li>
-                        <li>• Cheguem <strong>1h antes da abertura</strong>: os primeiros 60 minutos rendem mais que a tarde inteira.</li>
-                        <li>• Souvenirs concorridos (baldes de pipoca, pins sazonais) <strong>esgotam cedo</strong>: compre quando vir.</li>
-                    </ul>
-                </div>
-
-                <div class="pop bg-white p-6">
-                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🏪</span> Konbini é Vida</h3>
-                    <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• Café da manhã no <strong>7-Eleven/Lawson/FamilyMart</strong> é barato, rápido e delicioso (onigiri + café).</li>
-                        <li>• <strong>Lixeiras são raríssimas</strong> na rua: andem com um saquinho para o próprio lixo.</li>
-                        <li>• Konbini também quebra galho com <strong>guarda-chuva, meias e kairo</strong> (aquecedor de bolso).</li>
+                        <li>• Tenham um <strong>Suica físico</strong>: o Welcome Suica nas máquinas de Haneda (se a fila estiver curta) ou o Suica comum em qualquer máquina de estação da JR. Paga trem, metrô, ônibus, konbini e até gashapon. Na chegada, o cartão de crédito por aproximação resolve o trem até o hotel. Detalhes em Logística & Malas.</li>
+                        <li>• Saquem ienes nos <strong>ATMs do 7-Eleven</strong>: aceitam cartões estrangeiros e têm menu em inglês.</li>
+                        <li>• Levem um <strong>porta-moedas</strong>: o troco vem muito em moedas, que servem pra gashapon e máquinas de bebida.</li>
                     </ul>
                 </div>
 
                 <div class="pop bg-white p-6">
                     <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🥶</span> Clima Nov/Dez</h3>
                     <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• Espere entre <strong>5°C e 15°C</strong>: frio seco, raramente chove.</li>
-                        <li>• Estratégia de <strong>camadas</strong>: Heattech (Uniqlo) + camiseta + casaco resolve manhãs geladas e lojas aquecidas.</li>
-                        <li>• <strong>Kairo</strong> (aquecedores descartáveis de bolso) do konbini salvam as noites nos parques.</li>
+                        <li>• Esperem de <strong>4°C a 15°C</strong>, com manhãs mais frias em Quioto. Chove pouco, uns 5 a 8 dias por mês: um guarda-chuva de konbini resolve.</li>
+                        <li>• Vistam em <strong>camadas</strong>: Heattech (Uniqlo) + camiseta + casaco dá conta das manhãs geladas e das lojas aquecidas.</li>
+                        <li>• O <strong>kairo</strong> (aquecedor descartável de bolso) do konbini salva as noites nos parques.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <h3 class="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">🚃 No dia a dia</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+
+                <div class="pop bg-white p-6">
+                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🚄</span> Trens & Shinkansen</h3>
+                    <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
+                        <li>• Malas com soma das dimensões <strong>acima de 160 cm</strong> exigem reserva de assento especial no Shinkansen. Com as malas indo por entrega (Yamato), vocês viajam só de mochila.</li>
+                        <li>• No trem: celular no <strong>modo silencioso</strong> e conversa em voz baixa.</li>
+                        <li>• Na plataforma, <strong>fila indiana</strong> nas marcações do chão; deixem sair antes de entrar.</li>
+                    </ul>
+                </div>
+
+                <div class="pop bg-white p-6">
+                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🏪</span> Konbini é Vida</h3>
+                    <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
+                        <li>• Café da manhã no <strong>7-Eleven, Lawson ou FamilyMart</strong> é barato, rápido e gostoso (onigiri + café).</li>
+                        <li>• <strong>Lixeiras são raras</strong> na rua: andem com um saquinho pro próprio lixo (os konbinis costumam ter lixeira na porta).</li>
+                        <li>• O konbini também quebra galho com <strong>guarda-chuva, meias e kairo</strong>.</li>
                     </ul>
                 </div>
 
                 <div class="pop bg-white p-6">
                     <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🙇</span> Etiqueta Rápida</h3>
                     <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• Evitem <strong>comer andando</strong> na rua: coma parado, perto de onde comprou.</li>
-                        <li>• <strong>Gorjeta não existe</strong> no Japão: pode até ofender.</li>
-                        <li>• Andem <strong>sempre com o passaporte</strong>: obrigatório por lei, e é ele que registra as compras tax-free na loja — o reembolso dos 10% sai no aeroporto, na hora do embarque.</li>
+                        <li>• Evitem <strong>comer andando</strong>: comam paradas, perto de onde compraram.</li>
+                        <li>• <strong>Não existe gorjeta</strong> no Japão: se deixarem, vão correr atrás pra devolver.</li>
+                        <li>• Andem <strong>sempre com o passaporte</strong>: é obrigatório por lei e é ele que registra as compras tax-free (anotem cada uma na lista da aba Compras & Comida).</li>
                     </ul>
                 </div>
 
                 <div class="pop bg-white p-6">
-                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">💊</span> Só Vende no Japão</h3>
+                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🎟️</span> Reservas & Filas</h3>
                     <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• Nas drogarias: <strong>colírios japoneses</strong> (Rohto Z! pro efeito geladinho, Sante FX Neo), patches pra dor nas pernas (salvação pós-parque) e máscaras/cosméticos exclusivos.</li>
-                        <li>• Na <strong>Don Quijote</strong>: KitKats de sabores malucos, doces regionais e badulaques que não existem em mais lugar nenhum — e muitas unidades abrem 24h.</li>
-                        <li>• Drogarias grandes também fazem <strong>tax-free acima de ¥5.000</strong>: juntem as compras numa ida só.</li>
+                        <li>• Tirem <strong>print de todos os ingressos e QR codes</strong>: nem sempre há sinal na entrada.</li>
+                        <li>• Muitos restaurantes usam <strong>máquina de tickets</strong> na porta: escolham, paguem e entreguem o papelzinho no balcão.</li>
+                        <li>• Fim de semana lota tudo: <strong>Akihabara e megastores rendem mais em dia útil</strong>, e muitas lojas de lá só abrem às 11h.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <h3 class="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">🎢 Passeios & compras</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="pop bg-white p-6">
+                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🎢</span> Dias de Parque</h3>
+                    <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
+                        <li>• <strong>Powerbank é obrigatório</strong>: os apps dos parques drenam a bateria rapidinho.</li>
+                        <li>• Cheguem <strong>1h antes da abertura</strong>: os primeiros 60 minutos rendem mais que a tarde inteira.</li>
+                        <li>• Souvenirs concorridos (baldes de pipoca, pins sazonais) <strong>esgotam cedo</strong>: comprem quando virem.</li>
                     </ul>
                 </div>
 
                 <div class="pop bg-white p-6">
                     <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">✨</span> Não Deixem Passar</h3>
                     <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• <strong>Purikura</strong> (cabines de foto) em Harajuku ou Shibuya: a lembrança mais barata e hilária da viagem.</li>
-                        <li>• A vista noturna <strong>grátis</strong> do Tokyo Metropolitan Building em Shinjuku — vocês já estarão lá no dia 4 (24/11).</li>
+                        <li>• <strong>Purikura</strong> (cabines de foto) em Harajuku ou Shibuya: a lembrança mais barata e divertida da viagem.</li>
+                        <li>• A vista noturna <strong>grátis</strong> do Tokyo Metropolitan Building, em Shinjuku: vocês já estarão lá no dia 4 (24/11).</li>
                         <li>• Em Osaka, o <strong>cheesecake do Rikuro saindo do forno</strong>: quando o sininho toca, é fornada nova.</li>
                         <li>• Uma noite de <strong>karaokê</strong> ou izakaya sem hora pra acabar.</li>
                         <li>• <strong>Gashapon absurdo</strong>: quanto mais aleatório (capivara de escritório?), melhor o souvenir.</li>
@@ -1210,28 +1237,73 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 </div>
 
                 <div class="pop bg-white p-6">
-                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🚫</span> Podem Deixar na Prateleira</h3>
+                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🛍️</span> Só Vende no Japão</h3>
                     <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• Figure com preço <strong>bom demais</strong> em lojinha aleatória = bootleg. Fiquem nas confiáveis (AmiAmi, Lashinbang, Mandarake).</li>
-                        <li>• <strong>"Mystery packs"</strong> e repacks de cartas em vitrine de rua: quase sempre prejuízo disfarçado de emoção.</li>
-                        <li>• Eletrônicos de <strong>100V</strong> (secador, chapinha): podem queimar nas tomadas do Brasil.</li>
-                        <li>• Jogos japoneses com <strong>muito texto</strong> (RPGs) se vocês não leem japonês — ação e plataforma são seguros.</li>
-                        <li>• De olho na <strong>cota da Receita</strong>: US$ 1.000 por pessoa na volta de avião; o que passar paga 50% sobre o excedente.</li>
+                        <li>• Nas drogarias: <strong>colírios japoneses</strong> (Rohto Z! pro efeito geladinho, Sante FX Neo), adesivos pras pernas (salvação pós-parque) e máscaras e cosméticos exclusivos.</li>
+                        <li>• Na <strong>Don Quijote</strong>: KitKats de sabores malucos, doces regionais e badulaques que não existem em mais lugar nenhum. Muitas unidades abrem 24h.</li>
+                        <li>• Drogarias grandes também fazem <strong>tax-free a partir de ¥5.000</strong> na mesma loja e no mesmo dia: juntem as compras numa ida só.</li>
                     </ul>
                 </div>
 
                 <div class="pop bg-white p-6">
-                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🎟️</span> Reservas & Filas</h3>
+                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🃏</span> Caça de Cartas (TCG)</h3>
                     <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
-                        <li>• Tirem <strong>screenshot de todos os ingressos e QR codes</strong>: nem sempre há sinal na entrada.</li>
-                        <li>• Muitos restaurantes usam <strong>máquina de tickets</strong> na porta: escolha, pague e entregue o papelzinho ao balcão.</li>
-                        <li>• Fins de semana lotam tudo: se puder escolher, <strong>Akihabara e megastores rendem mais em dia útil</strong> pela manhã.</li>
+                        <li>• <strong>Comparem preços</strong> entre Hareruya, Card Rush, Yellow Submarine e Mandarake: a variação entre lojas vizinhas é grande.</li>
+                        <li>• Cartas na vitrine: <strong>chamem o staff</strong>, não tentem abrir. Apontar pra carta e mostrar a calculadora do celular resolve a barreira do idioma.</li>
+                        <li>• Levem <strong>deckbox e toploaders</strong> vazios pra proteger os achados na volta.</li>
+                    </ul>
+                </div>
+
+                <div class="pop bg-white p-6">
+                    <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">🚫</span> Podem Deixar na Prateleira</h3>
+                    <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
+                        <li>• Figure com preço <strong>bom demais</strong> em lojinha aleatória é bootleg. Fiquem nas confiáveis (AmiAmi, Lashinbang, Mandarake).</li>
+                        <li>• <strong>"Mystery packs"</strong> e repacks de cartas em vitrine de rua: quase sempre prejuízo disfarçado de emoção.</li>
+                        <li>• Eletrônicos <strong>só 100V</strong> (secador, chapinha): queimam nas tomadas do Brasil. Videogames têm saída: vejam a aba Consoles.</li>
+                        <li>• De olho na <strong>cota da Receita</strong>: US$ 1.000 por pessoa na volta de avião; o que passar paga 50% sobre o excedente.</li>
                     </ul>
                 </div>
 
             </div>
+
+            <!-- FRASES ÚTEIS -->
+            <div id="sec-frases" class="scroll-mt-24 pop bg-white p-6 md:p-8 mt-10">
+                <h3 class="text-xl font-black tracking-tight text-gray-800 flex items-center gap-2 mb-1"><span>🗣️</span> Frases Úteis</h3>
+                <p class="text-xs text-gray-500 mb-5">Pra falar ou mostrar a tela. <span id="tts-hint">O 🔊 lê a frase em japonês: usa a voz japonesa do aparelho e, se não tiver, o áudio do Google pela internet.</span></p>
+                <div id="phrases-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- TAMANHOS: roupa e sapato, Japão × Brasil -->
+            <div id="sec-tamanhos" class="scroll-mt-24 pop bg-white p-6 md:p-8 mt-10">
+                <h3 class="text-xl font-black tracking-tight text-gray-800 flex items-center gap-2 mb-1"><span>📏</span> Tamanhos: Japão × Brasil</h3>
+                <p class="text-xs text-gray-500 mb-5">Os tamanhos japoneses costumam ser menores. As tabelas são aproximadas: na dúvida, provem (o provador se chama 試着室, shichakushitsu).</p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div>
+                        <p class="text-xs font-bold text-gray-700 mb-2">👟 Sapato</p>
+                        <p class="text-[11px] text-gray-500 mb-2">No Japão o número é o comprimento do pé em centímetros. Meçam o pé (do calcanhar ao dedão) antes de viajar.</p>
+                        <table class="w-full text-xs text-gray-700"><thead><tr class="text-[10px] text-gray-400 uppercase"><th class="text-left py-1">Brasil</th><th class="text-left py-1">Japão (cm)</th></tr></thead>
+                            <tbody id="tab-sapato"></tbody></table>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-700 mb-2">👗 Roupa feminina</p>
+                        <p class="text-[11px] text-gray-500 mb-2">Algumas lojas usam o número (号, gō) em vez de P/M/G.</p>
+                        <table class="w-full text-xs text-gray-700"><thead><tr class="text-[10px] text-gray-400 uppercase"><th class="text-left py-1">Brasil</th><th class="text-left py-1">Japão</th></tr></thead>
+                            <tbody id="tab-roupa-f"></tbody></table>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-700 mb-2">👕 Camisetas e Uniqlo</p>
+                        <ul class="text-[11px] text-gray-600 space-y-1.5 leading-relaxed">
+                            <li>• Em geral, peguem <strong>um tamanho acima</strong> do que usam no Brasil (o M de lá veste como o P daqui).</li>
+                            <li>• Calças vêm com a cintura em centímetros (ウエスト): meçam a de vocês antes.</li>
+                            <li>• A Uniqlo tem a tabela de medidas em cm em cada etiqueta e no app; as peças "UT" (camisetas de anime e games) costumam vestir justas.</li>
+                            <li>• Tamanhos grandes (LL, 3L) acabam rápido: se acharem, garantam.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
             <!-- REMÉDIOS -->
-            <div class="pop bg-white p-6 md:p-8 mt-10">
+            <div id="sec-remedios" class="scroll-mt-24 pop bg-white p-6 md:p-8 mt-10">
                 <h3 class="text-xl font-black tracking-tight text-gray-800 flex items-center gap-2 mb-1"><span>💊</span> Remédios: o que levar e o que comprar lá</h3>
                 <p class="text-xs text-gray-500 mb-5">Pra enxaqueca, alergia e os perrengues comuns de viagem: enjoo, estômago, garganta, resfriado e pés cansados. Não substitui orientação médica: confirmem com o médico de vocês antes de viajar, principalmente se for trocar a dipirona por um anti-inflamatório.</p>
 
@@ -1365,41 +1437,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <div id="med-phrases" class="grid md:grid-cols-2 gap-3"></div>
             </div>
 
-            <!-- TAMANHOS: roupa e sapato, Japão × Brasil -->
-            <div class="pop bg-white p-6 md:p-8 mt-10">
-                <h3 class="text-xl font-black tracking-tight text-gray-800 flex items-center gap-2 mb-1"><span>📏</span> Tamanhos: Japão × Brasil</h3>
-                <p class="text-xs text-gray-500 mb-5">Os tamanhos japoneses costumam ser menores. As tabelas são aproximadas: na dúvida, provem (o provador se chama 試着室, shichakushitsu).</p>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div>
-                        <p class="text-xs font-bold text-gray-700 mb-2">👟 Sapato</p>
-                        <p class="text-[11px] text-gray-500 mb-2">No Japão o número é o comprimento do pé em centímetros. Meçam o pé (do calcanhar ao dedão) antes de viajar.</p>
-                        <table class="w-full text-xs text-gray-700"><thead><tr class="text-[10px] text-gray-400 uppercase"><th class="text-left py-1">Brasil</th><th class="text-left py-1">Japão (cm)</th></tr></thead>
-                            <tbody id="tab-sapato"></tbody></table>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-gray-700 mb-2">👗 Roupa feminina</p>
-                        <p class="text-[11px] text-gray-500 mb-2">Algumas lojas usam o número (号, gō) em vez de P/M/G.</p>
-                        <table class="w-full text-xs text-gray-700"><thead><tr class="text-[10px] text-gray-400 uppercase"><th class="text-left py-1">Brasil</th><th class="text-left py-1">Japão</th></tr></thead>
-                            <tbody id="tab-roupa-f"></tbody></table>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-gray-700 mb-2">👕 Camisetas e Uniqlo</p>
-                        <ul class="text-[11px] text-gray-600 space-y-1.5 leading-relaxed">
-                            <li>• Em geral, peguem <strong>um tamanho acima</strong> do que usam no Brasil (o M de lá veste como o P daqui).</li>
-                            <li>• Calças vêm com a cintura em centímetros (ウエスト): meçam a de vocês antes.</li>
-                            <li>• A Uniqlo tem a tabela de medidas em cm em cada etiqueta e no app; as peças "UT" (camisetas de anime e games) costumam vestir justas.</li>
-                            <li>• Tamanhos grandes (LL, 3L) acabam rápido: se acharem, garantam.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FRASES ÚTEIS -->
-            <div class="pop bg-white p-6 md:p-8 mt-10">
-                <h3 class="text-xl font-black tracking-tight text-gray-800 flex items-center gap-2 mb-1"><span>🗣️</span> Frases Úteis</h3>
-                <p class="text-xs text-gray-500 mb-5">Pra falar ou mostrar a tela. <span id="tts-hint">O 🔊 lê a frase em japonês: usa a voz japonesa do aparelho e, se não tiver, o áudio do Google pela internet.</span></p>
-                <div id="phrases-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-            </div>
         </section>
 
         <!-- SECTION: SOS AEROPORTO -->
@@ -1560,7 +1597,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         <section id="orcamento" class="tab-content hidden">
             <p class="eyebrow">予算 // Budget</p>
             <h2 class="text-3xl font-black tracking-tight text-gray-800 mb-2">Orçamento da Viagem</h2>
-            <p class="text-sm text-gray-500 mb-8">Estimativa pras duas, em ienes, com conversão em reais pela cotação do conversor ¥. Só o que vocês vão pagar durante a viagem: fica de fora o que já está pago ou será comprado antes (Disney, USJ + Express, Ghibli Park, Nintendo Museum, Yokai Festival, WB Studio Tour e Museu Ghibli), além da hospedagem e das compras.</p>
+            <p class="text-sm text-gray-500 mb-8">Estimativa pras duas, em ienes, com conversão em reais pela cotação do conversor ¥. Só o que vocês vão pagar durante a viagem: fica de fora o que já está pago ou será comprado antes (Disney, USJ + Express, Ghibli Park, Nintendo Museum, Yokai Festival e Museu Ghibli), além da hospedagem e das compras.</p>
 
             <div id="budget-summary" class="grid sm:grid-cols-3 gap-4 mb-6"></div>
 
@@ -1920,10 +1957,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
     
     </svg>
 
-    <!-- NARUTO: sobe do rodapé tomando lamen quando abrem Loot & Sabores -->
+    <!-- NARUTO: sobe do rodapé tomando lamen quando abrem Compras & Comida -->
     <svg id="cameo-naruto" viewBox="0 0 80 82" aria-hidden="true" onanimationend="if (event.animationName === 'naruto-sobe') this.classList.remove('ativo')"><use href="#naruto"/></svg>
 
-    <!-- DESENHOS REUTILIZADOS: Naruto (aba Loot & Sabores e sorteador quando sai lamen) e Calcifer ("pensando" do chat e do tradutor) -->
+    <!-- DESENHOS REUTILIZADOS: Naruto (aba Compras & Comida e sorteador quando sai lamen) e Calcifer ("pensando" do chat e do tradutor) -->
     <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
         <symbol id="naruto" viewBox="0 0 80 82">
         <g stroke="#d9d4c7" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.9">
@@ -2011,7 +2048,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             { day: 1, date: "21/11", city: "tokyo", title: "Chegada em Tóquio", activities: ["Pouso em Haneda às 20h", "Check-in: APA Kuramae", "Descanso ou passeio leve em Asakusa"], icon: "🛬", hotel: "APA Kuramae", details: "Do avião até a catraca do trem costuma levar de 45 min a 1h (imigração, malas e alfândega), menos se o Visit Japan Web estiver preenchido. No desembarque, ativem o e-SIM e saquem ienes no 7-Eleven. Se a fila das máquinas do Welcome Suica (perto da entrada do monotrilho) estiver curta, comprem o de cada uma e carreguem uns ¥15.000 com cartão de crédito; se estiver longa, deixem pro dia seguinte. Pro hotel não precisa comprar nada: cada uma encosta o próprio cartão de crédito por aproximação na catraca da Keikyu e de novo na saída em Kuramae (se o cartão for recusado, a máquina da Keikyu ao lado vende a passagem de papel em dinheiro, uns ¥600). O trem direto segue pela linha Asakusa até Kuramae em uns 40 min (nos outros, troquem em Sengakuji), e o hotel fica a uns 4 min a pé da saída A2: devem chegar entre 21h45 e 22h. O último trem direto passa antes das 23h; se o voo atrasar muito, confiram no Google Maps e, sem trem, o plano B é táxi. O Senso-ji iluminado à noite, a 10 min a pé, é um primeiro passeio tranquilo." },
             { day: 2, date: "22/11", city: "tokyo", title: "Pandas, Capivaras & Ikebukuro", activities: ["Zoo Ueno (Pandas Vermelhos!)", "Mipig Cafe Asakusa (mini porquinhos)", "Cafe Capyba Asakusa (capivaras)", "Gashapon Dept Store (Sunshine City)", "Pokemon Center Mega Tokyo", "Noite: TCG Bar FUN (drink da carta)"], icon: "🐾", hotel: "APA Kuramae", details: "Antes de tudo, troquem o voucher do Tokyo Subway Ticket numa máquina com o símbolo \"QR Code\", numa das estações listadas no voucher (o trecho até lá dá pra pagar encostando o cartão de crédito). As 72h começam na primeira catraca. Se ainda não tiverem Suica, comprem o comum na máquina da estação JR Ueno, em dinheiro. O Zoo de Ueno não precisa de reserva: ingresso de ¥600 na bilheteria, das 9h30 às 17h (última entrada às 16h), e só fecha às segundas. Os pandas-gigantes voltaram pra China no começo de 2026, mas os pandas-vermelhos continuam lá. Ueno e Asakusa ficam a 5 min de metrô (linha Ginza) e pertinho do hotel, então façam os dois cafés logo depois do zoo e deixem Ikebukuro pra tarde. Os dois cafés exigem reserva: o Mipig só pelo site oficial (sessões de 25 ou 55 min), e o Capyba pelo TableCheck, com agenda aberta 2 semanas antes (cheguem 10 min antes e peçam 1 bebida por pessoa). O Mipig barra quem esteve nas últimas 48h num país com peste suína africana: o Brasil não está na lista, mas se a conexão de vocês passar por Alemanha, Itália, Coreia do Sul, China, Tailândia ou Singapura, o Mipig só pode ser a partir de 24/11. Ikebukuro é gigante! A Gashapon Department Store fica no 3º andar do Sunshine City World Import Mart Building. Leve moedas de 100 ienes! Pra fechar a noite, o TCG Bar FUN fica em Okachimachi, no caminho de volta pro hotel (uns 20 min de Ikebukuro pela linha JR Yamanote). Reservem pelo TableCheck, porque domingo enche, e levem uma carta especial de casa: o bartender cria um drink inspirado nela (¥2.000 + ¥550 de entrada). Pedidos do drink especial até as 22h." },
             { day: 3, date: "23/11", city: "tokyo", title: "Cultura Jovem & Sushi", activities: ["Harajuku e Shibuya Crossing", "Uobei Sushi (Pedido Expresso)", "Tower Records Shibuya", "Nintendo Tokyo Store", "Toyokawa Inari Betsuin"], icon: "🏙️", hotel: "APA Kuramae", details: "Hoje é feriado no Japão (Dia de Ação de Graças ao Trabalho): Harajuku e Shibuya ficam cheios, então comecem pela Takeshita-dori antes das 11h e deixem o cruzamento de Shibuya pro fim da tarde, quando as luzes acendem. Em Shibuya, visite a Parco (6º andar) para ver a Nintendo Store e o Jump Shop no mesmo local. A Tower Records fica a uns 5 minutos a pé do cruzamento: são vários andares de CDs, vinis e produtos de J-pop, anime e games, quase sempre com alguma exposição temática." },
-            { day: 4, date: "24/11", city: "tokyo", title: "Magia & Monstros", activities: ["Warner Bros Studio Tour", "Shinjuku Godzilla", "Artnia (Square Enix)"], icon: "🪄", hotel: "APA Kuramae", details: "Dia útil, de propósito: o Studio Tour fica bem mais tranquilo que no feriado de ontem. A linha Oedo vai direto da estação Kuramae até Toshimaen (uns 40 min, coberta pelo Tokyo Subway Ticket) e depois até Shinjuku. O Studio Tour do Harry Potter leva de 3 a 4 horas de caminhada intensa. Use um calçado muito confortável. O Artnia não aceita reserva no dia a dia: é por ordem de chegada, com senha quando enche (só eventos especiais de colaboração pedem reserva)." },
+            { day: 4, date: "24/11", city: "tokyo", title: "Akihabara & Monstros", activities: ["Kanda Myojin (santuário do anime)", "Radio Kaikan (AmiAmi, Kaiyodo, Volks)", "Akihabara Gachapon Kaikan", "Yodobashi Akiba", "Shinjuku Godzilla", "Artnia (Square Enix)"], icon: "⚡", hotel: "APA Kuramae", details: "Primeira ida a Akihabara, num dia útil, de propósito: depois do feriado de ontem, as lojas ficam bem mais tranquilas. Hoje o foco é hobby, gashapon e eletrônicos, e as cartas, a Mandarake e a Super Potato ficam pra caça final de 06/12. Muitas lojas só abrem às 11h, então comecem pelo Kanda Myojin, santuário que aparece em Love Live! e tem placas de oração (ema) desenhadas por fãs de anime. Do hotel, linha Asakusa até Asakusa e linha Ginza até Suehirocho (uns 20 min, cobertos pelo Tokyo Subway Ticket); o santuário fica a 5 min a pé. Às 11h, desçam pra Akihabara: o Radio Kaikan tem uns 10 andares de lojas de hobby, e a Gachapon Kaikan, com centenas de máquinas, abre às 11h. A Yodobashi Akiba tem andares de eletrônicos, brinquedos e gashapon, e faz tax-free com o passaporte. Os fliperamas de Akihabara (aba Lojas & Fliperamas) também valem uma passada. No meio da tarde, linha Toei Shinjuku de Iwamotocho até Shinjuku-sanchome (uns 15 min). A cabeça do Godzilla fica no Hotel Gracery, em Kabukicho. O Artnia não aceita reserva no dia a dia: é por ordem de chegada, com senha quando enche (só eventos especiais de colaboração pedem reserva). Pra voltar, a linha Oedo vai de Higashi-Shinjuku direto até Kuramae." },
             { day: 5, date: "25/11", city: "tokyo", title: "Tokyo Disneyland", activities: ["Tokyo Disneyland (A Bela e a Fera)", "Parada Temática de Natal", "Balde de pipoca temático"], icon: "🎡", hotel: "APA Kuramae", details: "Tentem o Premier Access para A Bela e a Fera logo que passarem a catraca. O parque funciona das 9h às 21h, e hoje dá pra ficar até o fim. As compras grandes de Disney ficam melhor hoje: amanhã cedo elas seguem na mala despachada pra Quioto." },
             { day: 6, date: "26/11", city: "tokyo", title: "DisneySea & Partida p/ Nagoia", activities: ["Check-out + despacho de malas p/ Quioto", "Tokyo DisneySea (Fantasy Springs)", "Exploração cênica do parque", "Noite: Shinkansen para Nagoia"], icon: "🌊", hotel: "Sanco Inn Annex", details: "Hoje vocês estão só de mochila: deixem num armário (coin locker) na estação Maihama e evitem compras volumosas. Cheguem pelo menos 1h antes da abertura pra agendar as atrações concorridas no app (Standby Pass), principalmente Fantasy Springs. Os últimos Nozomi saem de Tóquio por volta das 21h–21h30, e do DisneySea o caminho é mais longo: monotrilho Disney Resort Line até Maihama, linha JR Keiyo até a Tokyo Station (~15 min) e mais uns 15 min de caminhada interna até o Shinkansen. Saiam do parque até umas 19h30 e mirem num trem das 20h30–21h. O show noturno Believe! Sea of Dreams pode cair nesse horário: confiram no app e decidam se vale. Comprem o Shinkansen com assento reservado antes (app smartEX) e confiram o último horário da data. Chegando em Nagoia lá pelas 22h30, o hotel fica colado na estação." },
             { day: 7, date: "27/11", city: "nagoya", title: "Ghibli Park & Rumo a Quioto", activities: ["Ônibus matinal p/ Ghibli Park", "Dia Inteiro: Ghibli Park", "Fim do dia: Shinkansen para Quioto"], icon: "🌲", hotel: "APA Horikawa", details: "Antes do ônibus, deixem a mochila do pernoite num armário (coin locker) da Nagoya Station: o parque não tem guarda-volumes confirmado, e vocês voltam pela estação de qualquer jeito pra pegar o Shinkansen. Cheguem cedo ao Ghibli Park, a área do Grande Armazém (Ghibli's Grand Warehouse) é gigantesca e requer muitas fotos. As malas grandes já estarão esperando no hotel de Quioto." },
@@ -2023,7 +2060,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             { day: 13, date: "03/12", city: "osaka", title: "Cyberpunk & Cultura", activities: ["Almoço de kushikatsu em Shinsekai", "Den Den Town (Oeste Akiba)", "Taito Station & Namco", "Hogoken Cafe"], icon: "🤖", hotel: "APA Kitahama", details: "Comecem por Shinsekai, aos pés da torre Tsutenkaku, pro almoço de kushikatsu (espetinhos empanados; regra da casa: nada de molhar duas vezes no molho!). Den Den Town fica a uns 15 min a pé dali. O Hogoken (café de cães resgatados) funciona por ordem de chegada; a unidade de Higashi-Dotonbori fica pertinho de Namba e é pequena, então pode ter uma esperinha. Den Den Town é a Akihabara de Osaka. Preços de jogos retro costumam ser ligeiramente melhores aqui do que em Tóquio — passem na Super Potato e na Jungle pra fechar o garimpo de retro games e figures." },
             { day: 14, date: "04/12", city: "tokyo", title: "Retrô em Machida & Luzes de Tóquio", activities: ["Despachar Mala p/ Aeroporto", "Shinkansen até Shin-Yokohama", "Machida: Book-Off Super Bazaar & Surugaya", "G.Itoya Ginza (papelaria)", "Marunouchi Illumination (Luzes)"], icon: "🕹️", hotel: "APA Kuramae Ekimae", details: "Despachem as malas grandes pro aeroporto antes de sair do hotel e comprem o Shinkansen só até Shin-Yokohama (sai um pouco mais barato que até Tóquio). De lá, a JR Yokohama Line chega a Machida em uns 20 min: o Book-Off Super Bazaar e as lojas Surugaya de lá estão entre as melhores da região pra retro games, figures e cartas (os preços do Book-Off subiram, então comparem). Levem a mala de lona dobrável. No meio da tarde, Odakyu até Shinjuku (~35 min) e linha Marunouchi até Ginza: a G.Itoya tem 12 andares de papelaria (confiram o horário de fechamento) e a Uniqlo gigante fica ao lado. À noite, a Marunouchi Illumination fica a 10–15 min a pé de Ginza." },
             { day: 15, date: "05/12", city: "tokyo", title: "Ghibli & Caça aos Usados", activities: ["Museu Ghibli (Mitaka)", "Shirohige’s Cream Puff", "Nakano Broadway (Mandarake)", "Hareruya (MTG, Takadanobaba)"], icon: "🎀", hotel: "APA Kuramae Ekimae", details: "Os ingressos de dezembro do Museu Ghibli saem em 10/11 às 10h do Japão (22h de 09/11 no horário de Brasília) e esgotam rápido, ainda mais pra sábado. Na volta, o Nakano Broadway fica no caminho (linha JR Chuo): é um labirinto de usados e antiguidades, então reservem tempo pros corredores secundários da Mandarake. Pra fechar, a Hareruya de Magic fica em Takadanobaba, a uns 8 min de Nakano pela linha Tozai do metrô: a loja de Akihabara com esse nome é só de Pokémon. Confiram o horário de funcionamento no site da Hareruya." },
-            { day: 16, date: "06/12", city: "tokyo", title: "Akihabara: Caça Final", activities: ["Yellow Submarine (MTG / TCG)", "Card Rush (Pokémon TCG)", "Mandarake Complex (Raridades)", "Super Potato (Retro Games)"], icon: "🃏", hotel: "APA Kuramae Ekimae", details: "Dia de abrir a wishlist (aba Loot & Sabores)! Muitas lojas só abrem lá pelas 11h, e aos domingos a Chuo-dori costuma virar calçadão à tarde. É o último dia antes do voo, então os loots vão direto pra mala de lona." },
+            { day: 16, date: "06/12", city: "tokyo", title: "Akihabara: Caça Final", activities: ["Yellow Submarine (MTG / TCG)", "Card Rush (Pokémon TCG)", "Mandarake Complex (Raridades)", "Super Potato (Retro Games)"], icon: "🃏", hotel: "APA Kuramae Ekimae", details: "Dia de abrir a wishlist (aba Compras & Comida)! Muitas lojas só abrem lá pelas 11h, e aos domingos a Chuo-dori costuma virar calçadão à tarde. É o último dia antes do voo, então os loots vão direto pra mala de lona." },
             { day: 17, date: "07/12", city: "tokyo", title: "O Último Garimpo", activities: ["Tokyo Character Street (abre às 10h)", "Book-off / Hard-off (se der tempo)", "Retirada das malas em Haneda (Terminal 3)", "Voo às 17h (Haneda)"], icon: "✈️", hotel: "---", details: "Dia curto: o voo sai às 17h, então cheguem em Haneda até as 14h. Além do check-in, vocês ainda vão retirar as malas despachadas no balcão de bagagens do Terminal 3 e pedir o reembolso do tax-free, que na regra nova é feito no aeroporto, com as compras conferidas pela alfândega. A Tokyo Character Street fica no subsolo da Tokyo Station e abre às 10h: ótimo lugar pros últimos ienes. Saiam de lá até umas 13h. Da Tokyo Station, o caminho mais simples é JR até Hamamatsucho e o monotrilho Tokyo Monorail até o Terminal 3 (uns 30 min)." }
         ];
 
@@ -2061,16 +2098,18 @@ Check your Browserslist config to be sure that your targets are set up correctly
         ];
 
         // Menu: abas em linha no computador; no celular, um botão ☰ abre a lista
+        // Ordem pensada em blocos: planejar a viagem (roteiro, logística, orçamento), comprar e comer
+        // (compras, lojas, consoles), consultar (dicas), guardar (álbum) e, por último, emergências
         const navTabs = [
             { id: 'resumo', label: 'Visão Geral', icon: '🏠' },
             { id: 'itinerario', label: 'Itinerário', icon: '🗓️' },
-            { id: 'album', label: 'Álbum', icon: '📸' },
-            { id: 'transporte', label: 'Logística & Malas', icon: '🚄' },
-            { id: 'loot', label: 'Loot & Sabores', icon: '🛍️' },
-            { id: 'guia', label: 'Guia de Caça', icon: '🃏' },
-            { id: 'consoles', label: 'Consoles', icon: '🎮' },
-            { id: 'dicas', label: 'Dicas', icon: '💡' },
+            { id: 'transporte', label: 'Logística', icon: '🚄' },
             { id: 'orcamento', label: 'Orçamento', icon: '💴' },
+            { id: 'loot', label: 'Compras & Comida', icon: '🛍️' },
+            { id: 'guia', label: 'Lojas & Fliperamas', icon: '🃏' },
+            { id: 'consoles', label: 'Consoles', icon: '🎮' },
+            { id: 'dicas', label: 'Dicas & Frases', icon: '💡' },
+            { id: 'album', label: 'Álbum', icon: '📸' },
             { id: 'sos', label: 'SOS Aeroporto', icon: '🆘' },
             { id: 'terremoto', label: 'Terremoto', icon: '🚨' }
         ];
@@ -2648,7 +2687,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             { area: 'Takadanobaba', city: 'tokyo', dias: '05/12', lugares: [
                 { nome: 'Mikado (Takadanobaba)', q: 'Game Center Mikado Takadanobaba', desc: 'O templo dos fliperamas retrô e de luta, com torneios. Fica perto da Hareruya.' }
             ] },
-            { area: 'Akihabara', city: 'tokyo', dias: '06/12', lugares: [
+            { area: 'Akihabara', city: 'tokyo', dias: '24/11 e 06/12', lugares: [
                 { nome: 'Taito Station Akihabara', q: 'Taito Station Akihabara', desc: 'Um dos fliperamas mais famosos do Japão: andares de ritmo, luta, retrô e crane games.' },
                 { nome: 'GiGO Akihabara', q: 'GiGO Akihabara', desc: 'Os antigos fliperamas da SEGA, com simuladores de corrida e muitos andares.' },
                 { nome: 'HEY (Hirose Entertainment Yard)', q: 'HEY Hirose Entertainment Yard Akihabara', desc: 'Pra quem curte história dos games: shoot\'em ups, retrô e jogos de habilidade.' }
@@ -3152,7 +3191,10 @@ COMO RESPONDER:
             "Gashapon Dept Store (Sunshine City)": "Gashapon Department Store, Sunshine City, Ikebukuro",
             "Pokemon Center Mega Tokyo": "Pokémon Center Mega Tokyo, Ikebukuro",
             "Noite: TCG Bar FUN (drink da carta)": "TCG BOARD GAME Cafe & Bar FUN, 5-23-8 Ueno, Taito, Tokyo",
-            "Warner Bros Studio Tour": "Warner Bros. Studio Tour Tokyo - The Making of Harry Potter",
+            "Kanda Myojin (santuário do anime)": "Kanda Myojin Shrine, Chiyoda, Tokyo",
+            "Radio Kaikan (AmiAmi, Kaiyodo, Volks)": "Akihabara Radio Kaikan",
+            "Akihabara Gachapon Kaikan": "Akihabara Gachapon Kaikan",
+            "Yodobashi Akiba": "Yodobashi Camera Multimedia Akiba",
             "Shinjuku Godzilla": "Godzilla Head, Hotel Gracery Shinjuku",
             "Artnia (Square Enix)": "Square Enix Artnia, Shinjuku",
             "Harajuku e Shibuya Crossing": ["Takeshita Street, Harajuku", "Shibuya Scramble Crossing"],
@@ -3335,7 +3377,6 @@ COMO RESPONDER:
         // Reservas críticas: data da visita + data em que a reserva abre
         const reservationData = [
             { id: 'resv1', name: 'Nintendo Museum (Uji)', visit: '30/11 às 12h', open: '2026-08-30', how: 'Sorteio no site oficial (~3 meses antes)', booked: true },
-            { id: 'resv2', name: 'WB Studio Tour (Harry Potter)', visit: '24/11', open: '2026-08-24', how: 'Site oficial (3 meses antes)' },
             { id: 'resv3', name: 'Ghibli Park (Nagoia)', visit: '27/11', open: '2026-09-10', how: 'Vendas no dia 10, 2 meses antes' },
             { id: 'resv4', name: 'Museu Ghibli (Mitaka)', visit: '05/12', open: '2026-11-09', how: 'Vendas 10/11 às 10h JP (22h de 09/11 no BR)' },
             { id: 'resv5', name: 'USJ (1.5 dia) + Express Pass', visit: '01 e 02/12', open: '2026-10-01', how: 'App/site oficial (~2 meses antes)', booked: true },
@@ -3549,7 +3590,7 @@ COMO RESPONDER:
         ];
 
         // Só gastos feitos durante a viagem: o que é pago antes (Disney, USJ + Express, Ghibli Park,
-        // Nintendo Museum, Yokai Festival, WB Studio Tour, Museu Ghibli) fica de fora
+        // Nintendo Museum, Yokai Festival, Museu Ghibli) fica de fora
         const ticketsBudget = [
             { group: '🐾 Tóquio (22 e 24/11)', type: 'atracoes', items: [
                 { when: '22/11', item: 'Zoo de Ueno', yen: 600, pp: true, pay: 'Bilheteria' },
@@ -4119,7 +4160,16 @@ COMO RESPONDER:
                     <thead><tr><th>Data</th><th>Cidade</th><th>Programação</th><th>Hotel</th></tr></thead>
                     <tbody>${rows}</tbody>
                 </table>
-                <p class="rodape"><strong>Horários marcados:</strong> chegada em Haneda 21/11 às 20h · Yokai Festival 29/11 das 17h às 21h · Nintendo Museum 30/11 às 12h · Mario Kart (Express) 02/12 às 11h20 e Minion Blast às 15h · voo de volta 07/12 às 17h (estar em Haneda até as 14h).</p>`;
+                <p class="rodape"><strong>Horários marcados:</strong> chegada em Haneda 21/11 às 20h · Yokai Festival 29/11 das 17h às 21h · Nintendo Museum 30/11 às 12h · Mario Kart (Express) 02/12 às 11h20 e Minion Blast às 15h · voo de volta 07/12 às 17h (estar em Haneda até as 14h).</p>
+                <div class="pg-hoteis">
+                    <h2>🚕 Hotéis <span>· pro táxi, mostrem o nome e o endereço em japonês</span></h2>
+                    <p class="pedido" lang="ja">このホテルまでお願いします。<span lang="pt">"Para este hotel, por favor." (Kono hoteru made onegaishimasu)</span></p>
+                    ${Object.entries(hotelInfo).map(([k, h]) => `<div class="hotel-bloco">
+                        <p class="noites">${noitesDoHotel(k)} · ${escAttr(h.nome)}</p>
+                        <p class="jp" lang="ja">${h.jp}</p>
+                        <p class="jp end" lang="ja">${h.end}</p>
+                    </div>`).join('')}
+                </div>`;
         }
         window.addEventListener('beforeprint', renderPrintItinerary);
 
@@ -4336,7 +4386,7 @@ COMO RESPONDER:
             { titulo: '📄 Documentos & impressos', itens: [
                 ['Passaporte com chip, das duas', 'A isenção de visto (prorrogada até 29/09/2029) só vale pra passaporte eletrônico, com o símbolo do chip na capa. Ele precisa valer durante toda a viagem.'],
                 ['Visit Japan Web preenchido', 'Imigração e alfândega com QR code. Tirem print dos QR codes das duas.'],
-                ['Ingressos impressos ou em print', 'Disney (25 e 26/11), WB Studio Tour, Ghibli Park, Yokai Festival, Nintendo Museum, USJ + Express e Museu Ghibli. Nada de depender de internet na catraca.'],
+                ['Ingressos impressos ou em print', 'Disney (25 e 26/11), Ghibli Park, Yokai Festival, Nintendo Museum, USJ + Express e Museu Ghibli. Nada de depender de internet na catraca.'],
                 ['Passagens aéreas e reservas dos hotéis', 'Uma via impressa e outra em PDF no celular.'],
                 ['Endereços dos hotéis em japonês', 'Impressos, pra mostrar pro taxista ou pedir ajuda na rua.'],
                 ['Seguro-viagem', 'Apólice impressa e telefone da central salvo no celular das duas.'],
@@ -4347,7 +4397,7 @@ COMO RESPONDER:
                 ['Dipirona (enxaqueca)', 'Na caixa original e só a quantidade da viagem: no Japão ela não é vendida.'],
                 ['Bilastina e bombinha de alergia', 'Com as receitas. Até 1 mês de remédio de uso pessoal entra sem burocracia.'],
                 ['Receitas médicas', 'De preferência com o nome do princípio ativo (e em inglês, se der).'],
-                ['Remédio pra enjoo e kit básico', 'Enjoo pro voo, dor de estômago, garganta e curativos. Nos outros casos, a aba Dicas tem os equivalentes japoneses.'],
+                ['Remédio pra enjoo e kit básico', 'Enjoo pro voo, dor de estômago, garganta e curativos. Nos outros casos, a aba Dicas & Frases tem os equivalentes japoneses.'],
                 ['Nada com pseudoefedrina', 'Antigripais e antialérgicos com "D" no nome (ex.: Allegra D, Claritin D) são proibidos de entrar no Japão.'],
                 ['Hidratante e protetor labial', 'O frio de lá é seco e racha a boca.']
             ] },
@@ -4377,7 +4427,7 @@ COMO RESPONDER:
             ] },
             { titulo: '🃏 Geek', itens: [
                 ['Deckbox, sleeves e toploaders', 'Pra trazer as cartas compradas sem amassar.'],
-                ['Wishlist atualizada', 'Na aba Loot & Sabores, com o preço máximo de cada coisa.'],
+                ['Wishlist atualizada', 'Na aba Compras & Comida, com o preço máximo de cada coisa.'],
                 ['Uma carta pro drink do Bar FUN', 'O bartender cria o drink a partir dela (22/11).']
             ] }
         ];
@@ -5033,13 +5083,18 @@ COMO RESPONDER:
             if (h) openMapModal(h.q, h.nome);
         }
 
+        // "21/11 a 25/11": as noites passadas em cada hotel, tiradas do roteiro
+        function noitesDoHotel(chave) {
+            const noites = itineraryData.filter(d => d.hotel === chave).map(d => d.date);
+            return noites.length > 1 ? `${noites[0]} a ${noites[noites.length - 1]}` : (noites[0] || '');
+        }
+
         function renderSosHoteis() {
             const el = document.getElementById('sos-hoteis');
             if (!el) return;
             const hoje = tripDayToday();
             el.innerHTML = Object.entries(hotelInfo).map(([k, h]) => {
-                const noites = itineraryData.filter(d => d.hotel === k).map(d => d.date);
-                const periodo = noites.length > 1 ? `${noites[0]} a ${noites[noites.length - 1]}` : noites[0];
+                const periodo = noitesDoHotel(k);
                 const estaNoite = hoje && hoje.hotel === k;
                 return `<button onclick="toggleSos(false); abrirHotelCard('${escAttr(k)}')" class="text-left bg-gray-50 border-2 ${estaNoite ? 'border-pink-500' : 'border-gray-800'} rounded-2xl p-3 text-gray-800">
                     <span class="block text-sm font-black">🏨 ${escAttr(h.nome)}</span>
@@ -5123,6 +5178,12 @@ COMO RESPONDER:
             };
             linhas('tab-sapato', [['34', '22–22,5'], ['35', '22,5–23'], ['36', '23–23,5'], ['37', '24'], ['38', '24,5–25'], ['39', '25,5'], ['40', '26'], ['41', '26,5–27'], ['42', '27,5'], ['43', '28'], ['44', '28,5–29']]);
             linhas('tab-roupa-f', [['PP (34)', '5号 · XS'], ['P (36)', '7号 · S'], ['M (38)', '9号 · M'], ['G (40)', '11号 · L'], ['GG (42)', '13号 · LL / XL'], ['XGG (44)', '15号 · 3L']]);
+        }
+
+        // Atalhos do topo da aba Compras & Comida (o scroll-mt-24 deixa o título fora do cabeçalho fixo)
+        function irPara(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         let toastTimer = null;
