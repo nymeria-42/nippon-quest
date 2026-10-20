@@ -714,7 +714,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                             <span class="text-[10px] font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded">26/11</span>
                         </div>
                         <p class="text-xs font-semibold text-gray-500 mb-2 uppercase">Shinkansen Nozomi (1h40)</p>
-                        <p class="text-[12px] leading-relaxed text-gray-600">Viagem no fim do dia, direto do DisneySea: monotrilho Disney Resort Line até Maihama, linha JR Keiyo até a Tokyo Station (~15 min) e mais uma boa caminhada interna até a plataforma do Shinkansen. Ao chegar, o <strong>Sanco Inn Annex</strong> fica logo após a saída "Taiko-dori Side" da estação de Nagoia.</p>
+                        <p class="text-[12px] leading-relaxed text-gray-600">Viagem no começo da noite, saindo de Shinjuku: JR Yamanote até Shinagawa (~20 min), onde o Nozomi para (embarcar lá é mais simples que na Tokyo Station). Ao chegar, o <strong>Sanco Inn Annex</strong> fica logo após a saída "Taiko-dori Side" da estação de Nagoia.</p>
                     </div>
                     
                     <div class="transport-card p-6 rounded-2xl shadow-sm border border-gray-100">
@@ -756,7 +756,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                         <div class="relative">
                             <span class="absolute -left-[41px] top-0 w-5 h-5 bg-tech-blue rounded-full border-4 border-white shadow-sm"></span>
                             <h5 class="font-bold text-gray-800">26 Novembro: Manhã (Tóquio)</h5>
-                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Durante o check-out no APA Kuramae, despachem as malas grandes diretamente para o hotel de Quioto. Levem apenas uma mochila leve com o essencial para o pernoite em Nagoia. Ela passa o dia num armário da estação Maihama enquanto vocês curtem o DisneySea.</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Durante o check-out no APA Kuramae, despachem as malas grandes diretamente para o hotel de Quioto. Levem apenas uma mochila leve com o essencial para o pernoite em Nagoia. Ela vai com vocês por Akihabara e Shinjuku (se pesar, fica num armário de estação).</p>
                         </div>
                         <div class="relative">
                             <span class="absolute -left-[41px] top-0 w-5 h-5 bg-green-400 rounded-full border-4 border-white shadow-sm"></span>
@@ -864,12 +864,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <h2 class="text-3xl font-black tracking-tight text-gray-800 mb-4">Compras & Comida</h2>
             <!-- Atalhos pra cada parte da aba (a página é longa e o tax-free fica lá no fim) -->
             <div class="no-print flex flex-wrap gap-2 mb-8">
-                <button onclick="irPara('sec-taxfree')" class="text-xs font-bold bg-green-600 hover:bg-green-500 text-white rounded-full px-3 py-1.5">🧾 Tax-free</button>
-                <button onclick="irPara('sec-wishlist')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">🎯 Wishlist</button>
-                <button onclick="irPara('sec-geek')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">🃏 Caça geek</button>
-                <button onclick="irPara('sec-comer')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">🎲 O que comer</button>
-                <button onclick="irPara('sec-redes')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">🏪 Redes</button>
-                <button onclick="irPara('sec-diario')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">🍱 Diário</button>
+                <button onclick="irPara('sec-taxfree')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🧾 Tax-free</button>
+                <button onclick="irPara('sec-wishlist')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🎯 Wishlist</button>
+                <button onclick="irPara('sec-eletronicos')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🎧 Eletrônicos</button>
+                <button onclick="irPara('sec-geek')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🃏 Caça geek</button>
+                <button onclick="irPara('sec-comer')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🎲 O que comer</button>
+                <button onclick="irPara('sec-redes')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🏪 Redes</button>
+                <button onclick="irPara('sec-diario')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🍱 Diário</button>
             </div>
 
             <div id="sec-comer" class="scroll-mt-24 pop bg-white p-6 md:p-8 mb-8">
@@ -1024,6 +1025,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <p id="wl-total" class="text-[11px] text-gray-500 mt-3"></p>
             </div>
 
+            <!-- ELETRÔNICOS: o que costuma valer a pena lá, tudo abaixo de ~R$ 800 -->
+            <div id="sec-eletronicos" class="scroll-mt-24 pop mt-8 bg-white p-6 md:p-8">
+                <h3 class="text-xl font-bold text-sky-600 flex items-center gap-2"><span>🎧</span> Eletrônicos que valem a pena</h3>
+                <p class="text-xs text-gray-500 mt-1 mb-5">Ideias abaixo de uns R$ 800, mais baratas lá ou difíceis de achar aqui. Os preços são aproximados (em reais pela cotação do conversor ¥): comparem com o do Brasil antes de comprar.</p>
+                <div id="eletronicos-list" class="grid sm:grid-cols-2 gap-3 mb-5"></div>
+                <ul class="text-xs text-gray-600 space-y-2 leading-relaxed bg-sky-50 border border-sky-100 rounded-2xl p-4">
+                    <li>• <strong>Tomada:</strong> só comprem o que for <strong>bivolt (100–240V)</strong>, como carregadores e fontes USB. Secador, chapinha e panela de arroz japoneses são 100V e queimam aqui. O plugue de lá (tipo A, dois pinos chatos) precisa de adaptador pra tomada brasileira.</li>
+                    <li>• <strong>Antes de pagar:</strong> confiram se o menu tem inglês e se a garantia vale fora do Japão (muitas valem só lá).</li>
+                    <li>• <strong>Onde:</strong> Yodobashi e Bic Camera têm de tudo e fazem tax-free no caixa com o passaporte (a partir de ¥5.000 na mesma loja e no mesmo dia, somando itens). Pra fones, a <strong>e☆イヤホン</strong> (e-earphone) de Akihabara deixa testar quase tudo.</li>
+                    <li>• <strong>Powerbank</strong> só na bagagem de mão, e no voo fica com vocês, não no compartimento de cima.</li>
+                </ul>
+            </div>
+
             <div class="pop mt-8 bg-green-50 p-6 flex items-center justify-between">
                 <div>
                     <h4 class="font-bold text-green-800 flex items-center gap-2"><span>🏷️</span> Tax-Free: como funciona na nossa viagem</h4>
@@ -1135,9 +1149,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <p class="text-sm text-gray-500 mb-4">Truques práticos pro dia a dia por lá, na ordem em que vão precisar: chegada, rotina e passeios.</p>
             <!-- Atalhos pra cada parte da aba -->
             <div class="no-print flex flex-wrap gap-2 mb-8">
-                <button onclick="irPara('sec-frases')" class="text-xs font-bold bg-pink-600 hover:bg-pink-500 text-white rounded-full px-3 py-1.5">🗣️ Frases</button>
-                <button onclick="irPara('sec-tamanhos')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">📏 Tamanhos</button>
-                <button onclick="irPara('sec-remedios')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">💊 Remédios</button>
+                <button onclick="irPara('sec-frases')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🗣️ Frases</button>
+                <button onclick="irPara('sec-tamanhos')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">📏 Tamanhos</button>
+                <button onclick="irPara('sec-remedios')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">💊 Remédios</button>
             </div>
 
             <h3 class="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">🛬 Pra chegar bem</h3>
@@ -1229,7 +1243,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2"><span class="text-2xl">✨</span> Não Deixem Passar</h3>
                     <ul class="text-xs text-gray-600 space-y-2 leading-relaxed">
                         <li>• <strong>Purikura</strong> (cabines de foto) em Harajuku ou Shibuya: a lembrança mais barata e divertida da viagem.</li>
-                        <li>• A vista noturna <strong>grátis</strong> do Tokyo Metropolitan Building, em Shinjuku: vocês já estarão lá no dia 4 (24/11).</li>
+                        <li>• A vista noturna <strong>grátis</strong> do Tokyo Metropolitan Building, em Shinjuku, pertinho do Godzilla: dá pra encaixar no dia 6 (26/11), antes do Shinkansen.</li>
                         <li>• Em Osaka, o <strong>cheesecake do Rikuro saindo do forno</strong>: quando o sininho toca, é fornada nova.</li>
                         <li>• Uma noite de <strong>karaokê</strong> ou izakaya sem hora pra acabar.</li>
                         <li>• <strong>Gashapon absurdo</strong>: quanto mais aleatório (capivara de escritório?), melhor o souvenir.</li>
@@ -1577,7 +1591,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     <li>• Se estiverem perto do mar ou de um rio e soar alerta de tsunami: <strong>subam</strong>, pra um prédio alto de concreto ou um morro. Ir só "pra longe" não basta.</li>
                     <li>• Não fiquem olhando o mar e não voltem até o alerta ser cancelado: as ondas vêm em série.</li>
                     <li>• Vão a pé, não de carro ou táxi: as ruas travam.</li>
-                    <li>• <strong>Dias de beira-mar no roteiro:</strong> Disneyland e DisneySea (25 e 26/11, na baía de Tóquio), Kaiyukan e USJ (01 e 02/12, na baía de Osaka), além do aeroporto de Haneda. Nesses lugares, sigam os funcionários: eles conhecem as rotas de evacuação.</li>
+                    <li>• <strong>Dias de beira-mar no roteiro:</strong> DisneySea e Disneyland (24 e 25/11, na baía de Tóquio), Kaiyukan e USJ (01 e 02/12, na baía de Osaka), além do aeroporto de Haneda. Nesses lugares, sigam os funcionários: eles conhecem as rotas de evacuação.</li>
                 </ul>
             </div>
 
@@ -2048,9 +2062,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
             { day: 1, date: "21/11", city: "tokyo", title: "Chegada em Tóquio", activities: ["Pouso em Haneda às 20h", "Check-in: APA Kuramae", "Descanso ou passeio leve em Asakusa"], icon: "🛬", hotel: "APA Kuramae", details: "Do avião até a catraca do trem costuma levar de 45 min a 1h (imigração, malas e alfândega), menos se o Visit Japan Web estiver preenchido. No desembarque, ativem o e-SIM e saquem ienes no 7-Eleven. Se a fila das máquinas do Welcome Suica (perto da entrada do monotrilho) estiver curta, comprem o de cada uma e carreguem uns ¥15.000 com cartão de crédito; se estiver longa, deixem pro dia seguinte. Pro hotel não precisa comprar nada: cada uma encosta o próprio cartão de crédito por aproximação na catraca da Keikyu e de novo na saída em Kuramae (se o cartão for recusado, a máquina da Keikyu ao lado vende a passagem de papel em dinheiro, uns ¥600). O trem direto segue pela linha Asakusa até Kuramae em uns 40 min (nos outros, troquem em Sengakuji), e o hotel fica a uns 4 min a pé da saída A2: devem chegar entre 21h45 e 22h. O último trem direto passa antes das 23h; se o voo atrasar muito, confiram no Google Maps e, sem trem, o plano B é táxi. O Senso-ji iluminado à noite, a 10 min a pé, é um primeiro passeio tranquilo." },
             { day: 2, date: "22/11", city: "tokyo", title: "Pandas, Capivaras & Ikebukuro", activities: ["Zoo Ueno (Pandas Vermelhos!)", "Mipig Cafe Asakusa (mini porquinhos)", "Cafe Capyba Asakusa (capivaras)", "Gashapon Dept Store (Sunshine City)", "Pokemon Center Mega Tokyo", "Noite: TCG Bar FUN (drink da carta)"], icon: "🐾", hotel: "APA Kuramae", details: "Antes de tudo, troquem o voucher do Tokyo Subway Ticket numa máquina com o símbolo \"QR Code\", numa das estações listadas no voucher (o trecho até lá dá pra pagar encostando o cartão de crédito). As 72h começam na primeira catraca. Se ainda não tiverem Suica, comprem o comum na máquina da estação JR Ueno, em dinheiro. O Zoo de Ueno não precisa de reserva: ingresso de ¥600 na bilheteria, das 9h30 às 17h (última entrada às 16h), e só fecha às segundas. Os pandas-gigantes voltaram pra China no começo de 2026, mas os pandas-vermelhos continuam lá. Ueno e Asakusa ficam a 5 min de metrô (linha Ginza) e pertinho do hotel, então façam os dois cafés logo depois do zoo e deixem Ikebukuro pra tarde. Os dois cafés exigem reserva: o Mipig só pelo site oficial (sessões de 25 ou 55 min), e o Capyba pelo TableCheck, com agenda aberta 2 semanas antes (cheguem 10 min antes e peçam 1 bebida por pessoa). O Mipig barra quem esteve nas últimas 48h num país com peste suína africana: o Brasil não está na lista, mas se a conexão de vocês passar por Alemanha, Itália, Coreia do Sul, China, Tailândia ou Singapura, o Mipig só pode ser a partir de 24/11. Ikebukuro é gigante! A Gashapon Department Store fica no 3º andar do Sunshine City World Import Mart Building. Leve moedas de 100 ienes! Pra fechar a noite, o TCG Bar FUN fica em Okachimachi, no caminho de volta pro hotel (uns 20 min de Ikebukuro pela linha JR Yamanote). Reservem pelo TableCheck, porque domingo enche, e levem uma carta especial de casa: o bartender cria um drink inspirado nela (¥2.000 + ¥550 de entrada). Pedidos do drink especial até as 22h." },
             { day: 3, date: "23/11", city: "tokyo", title: "Cultura Jovem & Sushi", activities: ["Harajuku e Shibuya Crossing", "Uobei Sushi (Pedido Expresso)", "Tower Records Shibuya", "Nintendo Tokyo Store", "Toyokawa Inari Betsuin"], icon: "🏙️", hotel: "APA Kuramae", details: "Hoje é feriado no Japão (Dia de Ação de Graças ao Trabalho): Harajuku e Shibuya ficam cheios, então comecem pela Takeshita-dori antes das 11h e deixem o cruzamento de Shibuya pro fim da tarde, quando as luzes acendem. Em Shibuya, visite a Parco (6º andar) para ver a Nintendo Store e o Jump Shop no mesmo local. A Tower Records fica a uns 5 minutos a pé do cruzamento: são vários andares de CDs, vinis e produtos de J-pop, anime e games, quase sempre com alguma exposição temática." },
-            { day: 4, date: "24/11", city: "tokyo", title: "Akihabara & Monstros", activities: ["Kanda Myojin (santuário do anime)", "Radio Kaikan (AmiAmi, Kaiyodo, Volks)", "Akihabara Gachapon Kaikan", "Yodobashi Akiba", "Shinjuku Godzilla", "Artnia (Square Enix)"], icon: "⚡", hotel: "APA Kuramae", details: "Primeira ida a Akihabara, num dia útil, de propósito: depois do feriado de ontem, as lojas ficam bem mais tranquilas. Hoje o foco é hobby, gashapon e eletrônicos, e as cartas, a Mandarake e a Super Potato ficam pra caça final de 06/12. Muitas lojas só abrem às 11h, então comecem pelo Kanda Myojin, santuário que aparece em Love Live! e tem placas de oração (ema) desenhadas por fãs de anime. Do hotel, linha Asakusa até Asakusa e linha Ginza até Suehirocho (uns 20 min, cobertos pelo Tokyo Subway Ticket); o santuário fica a 5 min a pé. Às 11h, desçam pra Akihabara: o Radio Kaikan tem uns 10 andares de lojas de hobby, e a Gachapon Kaikan, com centenas de máquinas, abre às 11h. A Yodobashi Akiba tem andares de eletrônicos, brinquedos e gashapon, e faz tax-free com o passaporte. Os fliperamas de Akihabara (aba Lojas & Fliperamas) também valem uma passada. No meio da tarde, linha Toei Shinjuku de Iwamotocho até Shinjuku-sanchome (uns 15 min). A cabeça do Godzilla fica no Hotel Gracery, em Kabukicho. O Artnia não aceita reserva no dia a dia: é por ordem de chegada, com senha quando enche (só eventos especiais de colaboração pedem reserva). Pra voltar, a linha Oedo vai de Higashi-Shinjuku direto até Kuramae." },
-            { day: 5, date: "25/11", city: "tokyo", title: "Tokyo Disneyland", activities: ["Tokyo Disneyland (A Bela e a Fera)", "Parada Temática de Natal", "Balde de pipoca temático"], icon: "🎡", hotel: "APA Kuramae", details: "Tentem o Premier Access para A Bela e a Fera logo que passarem a catraca. O parque funciona das 9h às 21h, e hoje dá pra ficar até o fim. As compras grandes de Disney ficam melhor hoje: amanhã cedo elas seguem na mala despachada pra Quioto." },
-            { day: 6, date: "26/11", city: "tokyo", title: "DisneySea & Partida p/ Nagoia", activities: ["Check-out + despacho de malas p/ Quioto", "Tokyo DisneySea (Fantasy Springs)", "Exploração cênica do parque", "Noite: Shinkansen para Nagoia"], icon: "🌊", hotel: "Sanco Inn Annex", details: "Hoje vocês estão só de mochila: deixem num armário (coin locker) na estação Maihama e evitem compras volumosas. Cheguem pelo menos 1h antes da abertura pra agendar as atrações concorridas no app (Standby Pass), principalmente Fantasy Springs. Os últimos Nozomi saem de Tóquio por volta das 21h–21h30, e do DisneySea o caminho é mais longo: monotrilho Disney Resort Line até Maihama, linha JR Keiyo até a Tokyo Station (~15 min) e mais uns 15 min de caminhada interna até o Shinkansen. Saiam do parque até umas 19h30 e mirem num trem das 20h30–21h. O show noturno Believe! Sea of Dreams pode cair nesse horário: confiram no app e decidam se vale. Comprem o Shinkansen com assento reservado antes (app smartEX) e confiram o último horário da data. Chegando em Nagoia lá pelas 22h30, o hotel fica colado na estação." },
+            { day: 4, date: "24/11", city: "tokyo", title: "Tokyo DisneySea", activities: ["Tokyo DisneySea (Fantasy Springs)", "Exploração cênica do parque", "Show noturno: Believe! Sea of Dreams"], icon: "🌊", hotel: "APA Kuramae", details: "Dia inteiro de DisneySea, numa terça (dia útil enche menos que o feriado de ontem) e sem pressa pra sair. Cheguem pelo menos 1h antes da abertura pra agendar as atrações concorridas no app (Standby Pass), principalmente Fantasy Springs. Hoje dá pra ficar até o fim e ver o show noturno Believe! Sea of Dreams (confiram o horário no app). Do hotel, metrô até a Tokyo Station, linha JR Keiyo até Maihama (~15 min) e o monotrilho Disney Resort Line até o DisneySea." },
+            { day: 5, date: "25/11", city: "tokyo", title: "Tokyo Disneyland", activities: ["Tokyo Disneyland (A Bela e a Fera)", "Parada Temática de Natal", "Balde de pipoca temático"], icon: "🎡", hotel: "APA Kuramae", details: "Tentem o Premier Access pra A Bela e a Fera logo que passarem a catraca. O parque funciona das 9h às 21h, e hoje dá pra ficar até o fim. A Disneyland fica colada na estação Maihama, sem precisar do monotrilho. As compras grandes de Disney (dos dois parques) ficam melhor até hoje: amanhã cedo elas seguem na mala despachada pra Quioto." },
+            { day: 6, date: "26/11", city: "tokyo", title: "Akihabara, Monstros & Partida p/ Nagoia", activities: ["Check-out + despacho de malas p/ Quioto", "Kanda Myojin (santuário do anime)", "Radio Kaikan (AmiAmi, Kaiyodo, Volks)", "Akihabara Gachapon Kaikan", "Shinjuku Godzilla", "Artnia (Square Enix)", "Noite: Shinkansen para Nagoia"], icon: "⚡", hotel: "Sanco Inn Annex", details: "No check-out, despachem as malas grandes pro hotel de Quioto e sigam só com a mochila do pernoite em Nagoia (se pesar, deixem num armário da estação de Akihabara). Primeira ida a Akihabara, numa quinta (dia útil): o foco hoje é hobby e gashapon, e as cartas, a Mandarake e a Super Potato ficam pra caça final de 06/12. Compras volumosas também ficam melhor pra lá, porque hoje tudo vai na mochila. Muitas lojas só abrem às 11h, então comecem pelo Kanda Myojin, santuário que aparece em Love Live! e tem placas de oração (ema) desenhadas por fãs de anime: do hotel, linha Asakusa até Asakusa e linha Ginza até Suehirocho (uns 20 min), e o santuário fica a 5 min a pé. Às 11h, desçam pra Akihabara: o Radio Kaikan tem uns 10 andares de lojas de hobby, e a Gachapon Kaikan, com centenas de máquinas, abre às 11h. Os fliperamas de Akihabara (aba Lojas & Fliperamas) também valem uma passada. No meio da tarde, linha Toei Shinjuku de Iwamotocho até Shinjuku-sanchome (uns 15 min). A cabeça do Godzilla fica no Hotel Gracery, em Kabukicho. O Artnia não aceita reserva no dia a dia: é por ordem de chegada, com senha quando enche. Pro Shinkansen, a JR Yamanote vai de Shinjuku a Shinagawa em uns 20 min, e o Nozomi para lá. Comprem o trem com assento reservado antes (app smartEX), mirem num das 19h–20h e confiram o último horário da data. Em Nagoia, o hotel fica colado na estação." },
             { day: 7, date: "27/11", city: "nagoya", title: "Ghibli Park & Rumo a Quioto", activities: ["Ônibus matinal p/ Ghibli Park", "Dia Inteiro: Ghibli Park", "Fim do dia: Shinkansen para Quioto"], icon: "🌲", hotel: "APA Horikawa", details: "Antes do ônibus, deixem a mochila do pernoite num armário (coin locker) da Nagoya Station: o parque não tem guarda-volumes confirmado, e vocês voltam pela estação de qualquer jeito pra pegar o Shinkansen. Cheguem cedo ao Ghibli Park, a área do Grande Armazém (Ghibli's Grand Warehouse) é gigantesca e requer muitas fotos. As malas grandes já estarão esperando no hotel de Quioto." },
             { day: 8, date: "28/11", city: "kyoto", title: "Veados, Torii & Gion", activities: ["Bate-volta Nara (Veados sagrados)", "Pôr do sol em Fushimi Inari", "Santuário Yasaka iluminado", "Jantar em Pontocho"], icon: "🦌", hotel: "APA Horikawa", details: "Comecem cedo em Nara (uns 45 min da Kyoto Station pela linha JR Nara). Comprem os 'Senbei' (biscoitos) vendidos na rua para os veados e escondam o mapa de papel, eles comem papel! Lá pelas 15h, voltem pela mesma linha JR Nara e desçam na estação Inari: o Fushimi Inari fica lindíssimo e bem mais vazio no fim da tarde (o sol se põe por volta das 16h45). À noite, o Santuário Yasaka fica aberto e iluminado, colado em Gion, e Pontocho é ali do lado pro jantar. De volta ao hotel, despachem as malas grandes na recepção pro hotel de Osaka, com entrega marcada pra 30/11. Antes, separem na mochila o que vão usar até lá." },
             { day: 9, date: "29/11", city: "kyoto", title: "Aquário & Yokais", activities: ["Aeon Mall (manhã, ao lado da estação)", "Aquário de Quioto", "A-too Kyoto (Jogos)", "Yokai Festival – Toei Uzumasa Eigamura (17h às 21h)"], icon: "👺", hotel: "APA Horikawa", details: "As malas grandes já seguiram pra Osaka, então hoje e amanhã é só mochila. Dia mais leve e tudo na mesma linha: a JR Sagano sai da Kyoto Station e para em Umekoji-Kyotonishi (Aquário), Enmachi (a A-too fica a uns 20 min a pé de lá, perto do Kinkaku-ji; confiram o endereço no mapa) e Hanazono/Uzumasa (Eigamura). Comecem sem pressa no Aeon Mall, ao lado da estação. O Aquário não exige reserva (adulto ¥2.400 a ¥2.600), mas o ingresso online com data, vendido uns 30 dias antes, evita a fila de domingo. À noite é o último dia do KAIKAI YOKAI Festival, e o ponto alto é o desfile Hyakki Yagyo. Ingresso em torno de ¥2.800, e a última entrada costuma ser 1h antes do fechamento." },
@@ -2098,20 +2112,20 @@ Check your Browserslist config to be sure that your targets are set up correctly
         ];
 
         // Menu: abas em linha no computador; no celular, um botão ☰ abre a lista
-        // Ordem pensada em blocos: planejar a viagem (roteiro, logística, orçamento), comprar e comer
-        // (compras, lojas, consoles), consultar (dicas), guardar (álbum) e, por último, emergências
+        // Ordem pensada em blocos: planejar a viagem (roteiro, logística), comprar e comer
+        // (compras, lojas, consoles), consultar (dicas), guardar (álbum), emergências e, no fim, o orçamento
         const navTabs = [
             { id: 'resumo', label: 'Visão Geral', icon: '🏠' },
             { id: 'itinerario', label: 'Itinerário', icon: '🗓️' },
             { id: 'transporte', label: 'Logística', icon: '🚄' },
-            { id: 'orcamento', label: 'Orçamento', icon: '💴' },
             { id: 'loot', label: 'Compras & Comida', icon: '🛍️' },
             { id: 'guia', label: 'Lojas & Fliperamas', icon: '🃏' },
             { id: 'consoles', label: 'Consoles', icon: '🎮' },
             { id: 'dicas', label: 'Dicas & Frases', icon: '💡' },
             { id: 'album', label: 'Álbum', icon: '📸' },
             { id: 'sos', label: 'SOS Aeroporto', icon: '🆘' },
-            { id: 'terremoto', label: 'Terremoto', icon: '🚨' }
+            { id: 'terremoto', label: 'Terremoto', icon: '🚨' },
+            { id: 'orcamento', label: 'Orçamento', icon: '💴' }
         ];
 
         function renderNav() {
@@ -2687,7 +2701,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             { area: 'Takadanobaba', city: 'tokyo', dias: '05/12', lugares: [
                 { nome: 'Mikado (Takadanobaba)', q: 'Game Center Mikado Takadanobaba', desc: 'O templo dos fliperamas retrô e de luta, com torneios. Fica perto da Hareruya.' }
             ] },
-            { area: 'Akihabara', city: 'tokyo', dias: '24/11 e 06/12', lugares: [
+            { area: 'Akihabara', city: 'tokyo', dias: '26/11 e 06/12', lugares: [
                 { nome: 'Taito Station Akihabara', q: 'Taito Station Akihabara', desc: 'Um dos fliperamas mais famosos do Japão: andares de ritmo, luta, retrô e crane games.' },
                 { nome: 'GiGO Akihabara', q: 'GiGO Akihabara', desc: 'Os antigos fliperamas da SEGA, com simuladores de corrida e muitos andares.' },
                 { nome: 'HEY (Hirose Entertainment Yard)', q: 'HEY Hirose Entertainment Yard Akihabara', desc: 'Pra quem curte história dos games: shoot\'em ups, retrô e jogos de habilidade.' }
@@ -3204,7 +3218,7 @@ COMO RESPONDER:
             "Tower Records Shibuya": "TOWER RECORDS Shibuya, Jinnan, Shibuya",
             "Tokyo Disneyland (A Bela e a Fera)": "Tokyo Disneyland",
             "Tokyo DisneySea (Fantasy Springs)": "Tokyo DisneySea",
-            "Noite: Shinkansen para Nagoia": "Tokyo Station",
+            "Noite: Shinkansen para Nagoia": "Shinagawa Station, Tokyo",
             "Dia Inteiro: Ghibli Park": "Ghibli Park, Nagakute, Aichi",
             "Fim do dia: Shinkansen para Quioto": "Nagoya Station",
             "Bate-volta Nara (Veados sagrados)": "Nara Park, Nara",
@@ -3380,7 +3394,7 @@ COMO RESPONDER:
             { id: 'resv3', name: 'Ghibli Park (Nagoia)', visit: '27/11', open: '2026-09-10', how: 'Vendas no dia 10, 2 meses antes' },
             { id: 'resv4', name: 'Museu Ghibli (Mitaka)', visit: '05/12', open: '2026-11-09', how: 'Vendas 10/11 às 10h JP (22h de 09/11 no BR)' },
             { id: 'resv5', name: 'USJ (1.5 dia) + Express Pass', visit: '01 e 02/12', open: '2026-10-01', how: 'App/site oficial (~2 meses antes)', booked: true },
-            { id: 'resv6', name: 'Disney (Sea & Land)', visit: '25 e 26/11', open: '2026-09-25', how: 'App oficial (2 meses antes)', booked: true },
+            { id: 'resv6', name: 'Disney (Sea & Land)', visit: '24 e 25/11', open: '2026-09-25', how: 'App oficial (2 meses antes)', booked: true },
             { id: 'resv-mipig', name: 'Mipig Cafe (Asakusa)', visit: '22/11', open: null, how: 'Só com reserva, pelo site oficial', pending: 'reserva obrigatória — vejam a agenda', link: 'https://www.google.com/maps/reserve/v/dine/c/LbPu7Jzzk4o?hl=pt-BR' },
             { id: 'resv-capyba', name: 'Cafe Capyba (Asakusa)', visit: '22/11', open: '2026-11-08', how: 'TableCheck, até 2 semanas antes', link: 'https://www.tablecheck.com/en/shops/cafe-capyba-asakusa/reserve' },
             { id: 'resv-fun', name: 'TCG Bar FUN (Okachimachi)', visit: '22/11 (noite)', open: null, how: 'TableCheck (opcional, mas domingo enche)', pending: 'reserva recomendada', link: 'https://www.google.com/maps/reserve/v/dine/c/jDNg2E9ZVaQ?hl=pt-BR' }
@@ -3554,9 +3568,10 @@ COMO RESPONDER:
             ]},
             { group: '🚇 Tóquio', type: 'transporte', items: [
                 { when: '22 a 24/11', item: 'Tokyo Subway Ticket 72h (metrô ilimitado)', yen: 2000, pp: true, pay: 'Online (voucher QR)' },
+                { when: '24/11', item: 'Ida e volta ao DisneySea (metrô + JR Keiyo + monotrilho)', yen: 1400, pp: true, pay: 'Suica' },
                 { when: '25/11', item: 'Ida e volta à Disneyland (metrô + JR Keiyo)', yen: 900, pp: true, pay: 'Suica' },
-                { when: '26/11', item: 'Ida ao DisneySea + monotrilho + Maihama → Tokyo Station', yen: 1300, pp: true, pay: 'Suica' },
-                { when: '26/11', item: 'Armário na estação Maihama', yen: 700, pay: 'Suica ou moedas', type: 'malas' },
+                { when: '26/11', item: 'Metrô até Akihabara e Shinjuku + JR até Shinagawa', yen: 800, pp: true, pay: 'Suica' },
+                { when: '26/11', item: 'Armário pra mochila (se precisar)', yen: 700, pay: 'Suica ou moedas', type: 'malas' },
                 { when: '04/12', item: 'Shin-Yokohama → Machida (JR) → Shinjuku (Odakyu)', yen: 700, pp: true, pay: 'Suica' },
                 { when: '04 a 06/12', item: 'Metrô e JR (Ginza, Mitaka, Nakano, Takadanobaba, Akihabara)', yen: 2000, pp: true, pay: 'Suica' }
             ]},
@@ -3592,12 +3607,12 @@ COMO RESPONDER:
         // Só gastos feitos durante a viagem: o que é pago antes (Disney, USJ + Express, Ghibli Park,
         // Nintendo Museum, Yokai Festival, Museu Ghibli) fica de fora
         const ticketsBudget = [
-            { group: '🐾 Tóquio (22 e 24/11)', type: 'atracoes', items: [
+            { group: '🐾 Tóquio (22 e 26/11)', type: 'atracoes', items: [
                 { when: '22/11', item: 'Zoo de Ueno', yen: 600, pp: true, pay: 'Bilheteria' },
                 { when: '22/11', item: 'Mipig Cafe Asakusa (sessão de 25 min)', yen: 2200, pp: true, pay: 'Reserva no site', type: 'cafes' },
                 { when: '22/11', item: 'Cafe Capyba Asakusa (30 min + bebida obrigatória)', yen: 2000, pp: true, pay: 'Dinheiro, na hora', type: 'cafes' },
                 { when: '22/11', item: 'TCG Bar FUN (entrada + drink da carta)', yen: 2550, pp: true, pay: 'No bar', type: 'cafes' },
-                { when: '24/11', item: 'Artnia: lanche e bebida temáticos', yen: 1500, pp: true, pay: 'No café', type: 'cafes' }
+                { when: '26/11', item: 'Artnia: lanche e bebida temáticos', yen: 1500, pp: true, pay: 'No café', type: 'cafes' }
             ]},
             { group: '⛩️ Quioto e Nara (28 e 29/11)', type: 'atracoes', items: [
                 { when: '28/11', item: 'Biscoitos dos veados (senbei)', yen: 200, pp: true, pay: 'Dinheiro' },
@@ -3996,6 +4011,7 @@ COMO RESPONDER:
                 showRateInfo();
                 convertYen('yen');
                 renderBudget();
+                renderEletronicos();
             }
         }
 
@@ -4032,6 +4048,7 @@ COMO RESPONDER:
                     showRateInfo();
                     convertYen('yen');
                     renderBudget();
+                    renderEletronicos();
                     btn.textContent = 'atualizada ✓';
                     setTimeout(() => btn.textContent = 'atualizar cotação', 2500);
                     return;
@@ -4386,7 +4403,7 @@ COMO RESPONDER:
             { titulo: '📄 Documentos & impressos', itens: [
                 ['Passaporte com chip, das duas', 'A isenção de visto (prorrogada até 29/09/2029) só vale pra passaporte eletrônico, com o símbolo do chip na capa. Ele precisa valer durante toda a viagem.'],
                 ['Visit Japan Web preenchido', 'Imigração e alfândega com QR code. Tirem print dos QR codes das duas.'],
-                ['Ingressos impressos ou em print', 'Disney (25 e 26/11), Ghibli Park, Yokai Festival, Nintendo Museum, USJ + Express e Museu Ghibli. Nada de depender de internet na catraca.'],
+                ['Ingressos impressos ou em print', 'Disney (24 e 25/11), Ghibli Park, Yokai Festival, Nintendo Museum, USJ + Express e Museu Ghibli. Nada de depender de internet na catraca.'],
                 ['Passagens aéreas e reservas dos hotéis', 'Uma via impressa e outra em PDF no celular.'],
                 ['Endereços dos hotéis em japonês', 'Impressos, pra mostrar pro taxista ou pedir ajuda na rua.'],
                 ['Seguro-viagem', 'Apólice impressa e telefone da central salvo no celular das duas.'],
@@ -5170,6 +5187,36 @@ COMO RESPONDER:
             document.getElementById('tf-total').innerHTML = `Total: <strong>${fmtYen(total)}</strong> em ${lista.length} compra${lista.length > 1 ? 's' : ''} · reembolso estimado de <strong>~${fmtYen(Math.round(total / 11))}</strong> (os 10% de imposto embutidos no preço; comida e cosméticos podem ter 8%).`;
         }
 
+        // ===================== ELETRÔNICOS (até ~R$ 800) =====================
+        // Faixas aproximadas de preço em loja no Japão; o real é calculado pela cotação do conversor
+        const eletronicos = [
+            { nome: 'Fones com fio Final (E1000, E3000)', tipo: 'Fone', yen: [2500, 7000], desc: 'Marca japonesa famosa pelo som ótimo pelo preço. Bem mais barata lá do que importada.' },
+            { nome: 'Sony WF-C510', tipo: 'Fone sem fio', yen: [8000, 11000], desc: 'O sem fio mais compacto da Sony, leve e com bateria boa. Cores que nem sempre chegam aqui.' },
+            { nome: 'Sony WF-C700N', tipo: 'Fone sem fio', yen: [12000, 17600], desc: 'Sem fio com cancelamento de ruído, ótimo pra trem e avião.' },
+            { nome: 'Audio-Technica ATH-SQ1TW2', tipo: 'Fone sem fio', yen: [6000, 9000], desc: 'Marca japonesa, cores bonitinhas e preço camarada.' },
+            { nome: 'Sony WH-CH720N', tipo: 'Headphone', yen: [15000, 20000], desc: 'Headphone leve com cancelamento de ruído, bom pro voo de volta.' },
+            { nome: 'Instax mini 12 + filmes', tipo: 'Câmera', yen: [10000, 13000], desc: 'Câmera instantânea da Fujifilm. Os filmes também saem bem mais baratos lá: levem uns pacotes.' },
+            { nome: 'Casio A158 / A168 / F-91W', tipo: 'Relógio', yen: [1500, 5000], desc: 'Os digitais clássicos baratinhos (os "chiipu kashio"), com cores e edições só do Japão.' },
+            { nome: 'G-SHOCK DW-5600 ou GA-2100', tipo: 'Relógio', yen: [11000, 18000], desc: 'Os G-Shock clássicos, com cores exclusivas do mercado japonês.' },
+            { nome: 'Tamagotchi', tipo: 'Brinquedo', yen: [2500, 7000], desc: 'Edições e colaborações que só saem no Japão (Bandai). Confiram se o menu tem inglês.' },
+            { nome: 'Powerbank CIO ou Anker', tipo: 'Acessório', yen: [3000, 7000], desc: 'A CIO é japonesa e faz modelos pequenininhos. Bom pros dias de parque.' },
+            { nome: 'Carregador GaN + cabos', tipo: 'Acessório', yen: [2500, 6000], desc: 'Carregadores compactos e bivolt (Anker, CIO, Elecom): funcionam aqui com adaptador de tomada.' }
+        ];
+
+        function renderEletronicos() {
+            const el = document.getElementById('eletronicos-list');
+            if (!el) return;
+            const brl = v => Math.round(v * yenRate / 100 / 10) * 10;
+            el.innerHTML = eletronicos.map(x => `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-3">
+                <div class="flex items-baseline justify-between gap-2">
+                    <p class="text-sm font-bold text-gray-800">${x.nome}</p>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-sky-600 whitespace-nowrap">${x.tipo}</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">${x.desc}</p>
+                <p class="text-[11px] font-bold text-gray-700 mt-1.5">${fmtYen(x.yen[0])}–${fmtYen(x.yen[1]).slice(1)} <span class="font-normal text-gray-500">· ~R$ ${brl(x.yen[0])}–${brl(x.yen[1])}</span></p>
+            </div>`).join('');
+        }
+
         // ===================== TAMANHOS =====================
         function renderTamanhos() {
             const linhas = (id, dados) => {
@@ -5213,6 +5260,7 @@ COMO RESPONDER:
             renderWishlist();
             renderTaxFree();
             renderTamanhos();
+            renderEletronicos();
             renderSosHoteis();
             renderBudget();
             initChart();
