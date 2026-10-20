@@ -10,7 +10,7 @@
     <meta name="robots" content="noindex, nofollow">
     <!-- Instalar como app (só no site: manifest, ícones e sw.js ficam no repositório, ao lado do index.html) -->
     <!-- Versão do guia: o script de deploy grava a data e hora (AAAAMMDDhhmmss); o sw.js só troca pela mais nova -->
-    <meta name="nq-versao" content="20261020045038">
+    <meta name="nq-versao" content="20261020045543">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e63946">
     <link rel="icon" type="image/png" href="icon-192.png">
@@ -1033,7 +1033,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <p class="text-xs text-gray-500 mt-1 mb-5">Ideias abaixo de uns R$ 800, mais baratas lá ou difíceis de achar aqui. Os preços são aproximados (em reais pela cotação do conversor ¥): comparem com o do Brasil antes de comprar.</p>
                 <div id="eletronicos-list" class="grid sm:grid-cols-2 gap-3 mb-5"></div>
                 <ul class="text-xs text-gray-600 space-y-2 leading-relaxed bg-sky-50 border border-sky-100 rounded-2xl p-4">
-                    <li>• <strong>Tomada:</strong> só comprem o que for <strong>bivolt (100–240V)</strong>, como carregadores e fontes USB. Secador, chapinha e panela de arroz japoneses são 100V e queimam aqui. O plugue de lá (tipo A, dois pinos chatos) precisa de adaptador pra tomada brasileira.</li>
+                    <li>• <strong>Tomada:</strong> só comprem o que for <strong>bivolt (100–240V)</strong>, como carregadores e fontes USB. Secador, chapinha e panela de arroz japoneses costumam ser só 100V e queimam aqui: se quiserem um, procurem o selo <strong lang="ja">海外対応</strong> (uso no exterior, 100–240V). O plugue de lá (tipo A, dois pinos chatos) precisa de adaptador pra tomada brasileira.</li>
                     <li>• <strong>Antes de pagar:</strong> confiram se o menu tem inglês e se a garantia vale fora do Japão (muitas valem só lá).</li>
                     <li>• <strong>Onde:</strong> Yodobashi e Bic Camera têm de tudo e fazem tax-free no caixa com o passaporte (a partir de ¥5.000 na mesma loja e no mesmo dia, somando itens). Pra fones, a <strong>e☆イヤホン</strong> (e-earphone) de Akihabara deixa testar quase tudo.</li>
                     <li>• <strong>Powerbank</strong> só na bagagem de mão, e no voo fica com vocês, não no compartimento de cima.</li>
@@ -5192,31 +5192,36 @@ COMO RESPONDER:
         // ===================== ELETRÔNICOS (até ~R$ 800) =====================
         // Faixas aproximadas de preço em loja no Japão; o real é calculado pela cotação do conversor
         const eletronicos = [
-            { nome: 'Fones com fio Final (E1000, E3000)', tipo: 'Fone', yen: [2500, 7000], desc: 'Marca japonesa famosa pelo som ótimo pelo preço. Bem mais barata lá do que importada.' },
-            { nome: 'Sony WF-C510', tipo: 'Fone sem fio', yen: [8000, 11000], desc: 'O sem fio mais compacto da Sony, leve e com bateria boa. Cores que nem sempre chegam aqui.' },
-            { nome: 'Sony WF-C700N', tipo: 'Fone sem fio', yen: [12000, 17600], desc: 'Sem fio com cancelamento de ruído, ótimo pra trem e avião.' },
-            { nome: 'Audio-Technica ATH-SQ1TW2', tipo: 'Fone sem fio', yen: [6000, 9000], desc: 'Marca japonesa, cores bonitinhas e preço camarada.' },
-            { nome: 'Sony WH-CH720N', tipo: 'Headphone', yen: [15000, 20000], desc: 'Headphone leve com cancelamento de ruído, bom pro voo de volta.' },
-            { nome: 'Instax mini 12 + filmes', tipo: 'Câmera', yen: [10000, 13000], desc: 'Câmera instantânea da Fujifilm. Os filmes também saem bem mais baratos lá: levem uns pacotes.' },
-            { nome: 'Casio A158 / A168 / F-91W', tipo: 'Relógio', yen: [1500, 5000], desc: 'Os digitais clássicos baratinhos (os "chiipu kashio"), com cores e edições só do Japão.' },
-            { nome: 'G-SHOCK DW-5600 ou GA-2100', tipo: 'Relógio', yen: [11000, 18000], desc: 'Os G-Shock clássicos, com cores exclusivas do mercado japonês.' },
-            { nome: 'Tamagotchi', tipo: 'Brinquedo', yen: [2500, 7000], desc: 'Edições e colaborações que só saem no Japão (Bandai). Confiram se o menu tem inglês.' },
-            { nome: 'Powerbank CIO ou Anker', tipo: 'Acessório', yen: [3000, 7000], desc: 'A CIO é japonesa e faz modelos pequenininhos. Bom pros dias de parque.' },
-            { nome: 'Carregador GaN + cabos', tipo: 'Acessório', yen: [2500, 6000], desc: 'Carregadores compactos e bivolt (Anker, CIO, Elecom): funcionam aqui com adaptador de tomada.' }
+            { grupo: '🎧 Fones sem fio', nome: 'Sony WF-C510', yen: [8000, 11000], desc: 'O sem fio mais compacto da Sony, leve e com bateria boa. Cores que nem sempre chegam aqui.' },
+            { grupo: '🎧 Fones sem fio', nome: 'Sony WF-C700N', yen: [12000, 17600], desc: 'Cancelamento de ruído bom pra trem e avião, num tamanho pequeno.' },
+            { grupo: '🎧 Fones sem fio', nome: 'Technics EAH-AZ40M2', yen: [13500, 15000], desc: 'Da Panasonic: som caprichado, cancelamento de ruído e conexão com dois aparelhos ao mesmo tempo.' },
+            { grupo: '🎧 Fones sem fio', nome: 'final ZE3000', yen: [12000, 16000], desc: 'A versão sem fio da final, marca japonesa queridinha de quem curte som.' },
+            { grupo: '🎧 Fones sem fio', nome: 'Audio-Technica ATH-SQ1TW2', yen: [6000, 9000], desc: 'Marca japonesa, cores bonitinhas e preço camarada.' },
+            { grupo: '🎧 Fones sem fio', nome: 'Fones com tema de anime (AVIOT e outras)', yen: [12000, 22000], desc: 'Colaborações com animes e games, com vozes dos personagens nos avisos (em japonês). Procurem nas lojas de Akihabara.' },
+            { grupo: '🎧 Fones com fio', nome: 'final E1000 / E3000', yen: [2500, 7000], desc: 'Som ótimo pelo preço; bem mais baratos lá do que importados. Pro celular sem entrada P2, levem um adaptador USB-C.' },
+            { grupo: '🎧 Headphones', nome: 'Sony WH-CH520', yen: [6000, 8000], desc: 'Sem fio, leve e com bateria de umas 50 horas. Sem cancelamento de ruído.' },
+            { grupo: '🎧 Headphones', nome: 'Sony WH-CH720N', yen: [15000, 20000], desc: 'Sem fio, leve e com cancelamento de ruído, bom pro voo de volta.' },
+            { grupo: '🎧 Headphones', nome: 'Audio-Technica ATH-M20x / ATH-M40x', yen: [7700, 17000], desc: 'Com fio, de estúdio, japoneses e muito usados por quem grava e edita. O M40x tem o cabo removível.' },
+            { grupo: '🎧 Headphones', nome: 'Sony MDR-CD900ST', yen: [18000, 23000], desc: 'O headphone padrão dos estúdios japoneses (o do canal THE FIRST TAKE), vendido praticamente só no Japão. Com fio.' },
+            { grupo: '📸 Foto', nome: 'Instax mini Link 3', yen: [12000, 16500], desc: 'Impressora de bolso da Fujifilm: imprime as fotos do celular no filme instantâneo, pelo app.' },
+            { grupo: '📸 Foto', nome: 'Instax mini 12', yen: [10000, 13000], desc: 'A câmera instantânea. Os filmes também saem bem mais baratos lá: levem uns pacotes (servem na impressora também).' },
+            { grupo: '📸 Foto', nome: 'Câmera digital antiga ("old digicam")', yen: [3000, 12000], desc: 'Moda no Japão: compactas usadas (Canon IXY, Cyber-shot) na Hard Off. Confiram se vem com bateria e carregador.' },
+            { grupo: '🔋 Outros', nome: 'Sony SRS-XB100', yen: [7000, 10000], desc: 'Caixinha de som pequena e resistente à água, com alça pra pendurar na mochila.' },
+            { grupo: '🔋 Outros', nome: 'Tamagotchi', yen: [2500, 7000], desc: 'Edições e colaborações que só saem no Japão (Bandai). Confiram se o menu tem inglês.' },
+            { grupo: '🔋 Outros', nome: 'Powerbank e carregador (CIO, Anker)', yen: [2500, 7000], desc: 'A CIO é japonesa e faz modelos pequenininhos. Os carregadores são bivolt: funcionam aqui com adaptador de tomada.' }
         ];
 
         function renderEletronicos() {
             const el = document.getElementById('eletronicos-list');
             if (!el) return;
             const brl = v => Math.round(v * yenRate / 100 / 10) * 10;
-            el.innerHTML = eletronicos.map(x => `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-3">
-                <div class="flex items-baseline justify-between gap-2">
+            const grupos = [...new Set(eletronicos.map(x => x.grupo))];
+            el.innerHTML = grupos.map(g => `<p class="sm:col-span-2 text-xs font-black uppercase tracking-widest text-gray-400 mt-2">${g}</p>` +
+                eletronicos.filter(x => x.grupo === g).map(x => `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-3">
                     <p class="text-sm font-bold text-gray-800">${x.nome}</p>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-sky-600 whitespace-nowrap">${x.tipo}</span>
-                </div>
-                <p class="text-xs text-gray-600 mt-1 leading-relaxed">${x.desc}</p>
-                <p class="text-[11px] font-bold text-gray-700 mt-1.5">${fmtYen(x.yen[0])}–${fmtYen(x.yen[1]).slice(1)} <span class="font-normal text-gray-500">· ~R$ ${brl(x.yen[0])}–${brl(x.yen[1])}</span></p>
-            </div>`).join('');
+                    <p class="text-xs text-gray-600 mt-1 leading-relaxed">${x.desc}</p>
+                    <p class="text-[11px] font-bold text-gray-700 mt-1.5">${fmtYen(x.yen[0])}–${fmtYen(x.yen[1]).slice(1)} <span class="font-normal text-gray-500">· ~R$ ${brl(x.yen[0])}–${brl(x.yen[1])}</span></p>
+                </div>`).join('')).join('');
         }
 
         // ===================== TAMANHOS =====================
