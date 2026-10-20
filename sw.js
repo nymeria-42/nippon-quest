@@ -2,7 +2,7 @@
 // guardada no celular. Em segundo plano ele só pergunta ao site se o guia mudou (pelo ETag):
 // se não mudou, a resposta é minúscula e o 1,7 MB não é baixado de novo, o que poupa os
 // créditos do Netlify. Se mudou, baixa a versão nova uma vez e avisa a página.
-const CACHE = 'nq-v1';
+const CACHE = 'nq-v1';   // (o nome fica o mesmo: trocar apagaria a cópia guardada nos celulares)
 const GUIA = new URL('./', self.location).href;
 const FIXOS = ['manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'].map(f => new URL(f, self.location).href);
 // O código do Firebase (álbum e sincronização) tem a versão no endereço, então pode ficar guardado
@@ -56,6 +56,11 @@ function conferirVersao(cache, guardado) {
             if (resp.status !== 200) return;   // 304: o guia não mudou
             const novoEtag = resp.headers.get('ETag');
             if (etag && novoEtag && novoEtag === etag) return;
+            // Logo depois de um deploy, servidores diferentes do Netlify ainda entregam versões
+            // diferentes por alguns minutos: só fica com a resposta se ela for mais nova que a guardada
+            // (a cópia é lida de novo do cache: a "guardado" já foi entregue à página e não dá pra reler)
+            const [novo, atual] = await Promise.all([versaoDe(resp.clone()), cache.match(GUIA).then(r => r && versaoDe(r))]);
+            if (novo && atual && novo <= atual) return;
             await cache.put(GUIA, resp);
             const abas = await self.clients.matchAll({ type: 'window' });
             abas.forEach(c => c.postMessage({ tipo: 'nova-versao' }));
@@ -66,6 +71,12 @@ function conferirVersao(cache, guardado) {
         }
     })();
     return conferindo;
+}
+
+// Lê o <meta name="nq-versao"> gravado pelo deploy (AAAAMMDDhhmmss); sem ele, vale só o ETag
+async function versaoDe(resp) {
+    const m = (await resp.text()).slice(0, 4000).match(/name="nq-versao" content="(\d{14})"/);
+    return m ? m[1] : null;
 }
 
 async function guardarDeVez(req) {
