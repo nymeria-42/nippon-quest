@@ -10,7 +10,7 @@
     <meta name="robots" content="noindex, nofollow">
     <!-- Instalar como app (só no site: manifest, ícones e sw.js ficam no repositório, ao lado do index.html) -->
     <!-- Versão do guia: o script de deploy grava a data e hora (AAAAMMDDhhmmss); o sw.js só troca pela mais nova -->
-    <meta name="nq-versao" content="20261020144602">
+    <meta name="nq-versao" content="20261020145803">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e63946">
     <link rel="icon" type="image/png" href="icon-192.png">
@@ -833,9 +833,24 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     </div>
                 </div>
                 <div class="h-2 rounded-full bg-gray-100 overflow-hidden mb-3"><div id="prep-bar" class="h-full bg-pink-500 transition-all" style="width: 0%"></div></div>
-                <p class="text-xs text-gray-500 mb-6">O básico pra não esquecer nada até o embarque, em 19/11. Deixem a lista com a cara de vocês: adicionem itens em cada grupo, editem (✏️) ou removam (🗑️). Tudo fica salvo neste navegador.</p>
+                <p class="text-xs text-gray-500 mb-6">O básico pra não esquecer nada até o embarque, em 19/11. Deixem a lista com a cara de vocês: adicionem itens em cada grupo, editem (✏️) ou removam (🗑️). Fica salva e, com o login, sincroniza entre os celulares.</p>
                 <div id="prep-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
                 <button onclick="resetPrepList()" class="no-print mt-6 text-[11px] font-bold text-gray-400 hover:text-pink-600 underline">↺ Voltar pra lista original</button>
+            </div>
+
+            <!-- CHECKLIST: ANTES DE VOLTAR (07/12) -->
+            <div id="sec-volta" class="scroll-mt-24 pop mt-10 bg-white p-6 md:p-8">
+                <div class="flex flex-wrap items-end justify-between gap-3 mb-1">
+                    <h3 class="text-2xl font-black tracking-tight text-gray-800 flex items-center gap-2"><span>🛫</span> Antes de voltar</h3>
+                    <div class="text-right">
+                        <p id="volta-progress" class="text-xs font-bold text-pink-600"></p>
+                        <p data-sync-status class="text-[11px] font-bold"></p>
+                    </div>
+                </div>
+                <div class="h-2 rounded-full bg-gray-100 overflow-hidden mb-3"><div id="volta-bar" class="h-full bg-pink-500 transition-all" style="width: 0%"></div></div>
+                <p class="text-xs text-gray-500 mb-6">Pro último dia (07/12) e pra chegada no Brasil: tax-free, malas e alfândega. Funciona igual à lista de cima: editem, adicionem e marquem.</p>
+                <div id="volta-list" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                <button onclick="checklists.volta.resetar()" class="no-print mt-6 text-[11px] font-bold text-gray-400 hover:text-pink-600 underline">↺ Voltar pra lista original</button>
             </div>
 
             <!-- CHECKLIST INTELIGENTE DE MALAS (Adicionado e funcionando!) -->
@@ -2070,14 +2085,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
             { day: 7, date: "27/11", city: "nagoya", title: "Ghibli Park & Rumo a Quioto", activities: ["Metrô + Linimo p/ Ghibli Park", "Dia Inteiro: Ghibli Park", "Fim do dia: Shinkansen para Quioto"], icon: "🌲", hotel: "APA Horikawa", details: "Antes de sair, deixem a mochila do pernoite num armário (coin locker) da Nagoya Station: o parque não tem guarda-volumes confirmado, e vocês voltam pela estação de qualquer jeito pra pegar o Shinkansen. Pra chegar, linha Higashiyama do metrô até Fujigaoka, o fim da linha (uns 30 min), e o trem Linimo até a estação Ai·Chikyuhaku Kinen Koen (uns 13 min), na porta do parque: cerca de ¥700 por trecho, pagando com Suica. Cheguem cedo ao Ghibli Park, a área do Grande Armazém (Ghibli's Grand Warehouse) é gigantesca e requer muitas fotos. As malas grandes já estarão esperando no hotel de Quioto." },
             { day: 8, date: "28/11", city: "kyoto", title: "Veados, Torii & Gion", activities: ["Bate-volta Nara (Veados sagrados)", "Pôr do sol em Fushimi Inari", "Santuário Yasaka iluminado", "Jantar em Pontocho"], icon: "🦌", hotel: "APA Horikawa", details: "Comecem cedo em Nara (uns 45 min da Kyoto Station pela linha JR Nara). Comprem os 'Senbei' (biscoitos) vendidos na rua para os veados e escondam o mapa de papel, eles comem papel! Lá pelas 15h, voltem pela mesma linha JR Nara e desçam na estação Inari: o Fushimi Inari fica lindíssimo e bem mais vazio no fim da tarde (o sol se põe por volta das 16h45). À noite, o Santuário Yasaka fica aberto e iluminado, colado em Gion, e Pontocho é ali do lado pro jantar. De volta ao hotel, despachem as malas grandes na recepção pro hotel de Osaka, com entrega marcada pra 30/11. Antes, separem na mochila o que vão usar até lá." },
             { day: 9, date: "29/11", city: "kyoto", title: "Aquário & Yokais", activities: ["Aeon Mall (manhã, ao lado da estação)", "Aquário de Quioto", "A-too Kyoto (Jogos)", "Yokai Festival – Toei Uzumasa Eigamura (17h às 21h)"], icon: "👺", hotel: "APA Horikawa", details: "As malas grandes já seguiram pra Osaka, então hoje e amanhã é só mochila. Dia mais leve e tudo na mesma linha: a JR Sagano sai da Kyoto Station e para em Umekoji-Kyotonishi (Aquário), Enmachi (a A-too fica a uns 20 min a pé de lá, perto do Kinkaku-ji; confiram o endereço no mapa) e Hanazono/Uzumasa (Eigamura). Comecem sem pressa no Aeon Mall, ao lado da estação. O Aquário não exige reserva (adulto ¥2.400 a ¥2.600), mas o ingresso online com data, vendido uns 30 dias antes, evita a fila de domingo. À noite é o último dia do KAIKAI YOKAI Festival, e o ponto alto é o desfile Hyakki Yagyo. Ingresso em torno de ¥2.800, e a última entrada costuma ser 1h antes do fechamento." },
-            { day: 10, date: "30/11", city: "osaka", title: "História dos Games", activities: ["Nintendo Museum (Uji, 12h)", "Kintetsu + Keihan p/ Osaka Kitahama", "Letreiros de Dotonbori", "Jantar: Hokkyokusei (berço do omurice)"], icon: "🕹️", hotel: "APA Kitahama", details: "Ingresso marcado pras 12h. As malas grandes chegam hoje no hotel de Osaka, então vocês fazem o dia só de mochila. Da Kyoto Station, peguem a linha Kintetsu Kyoto até Ogura (uns 20 min) e cheguem lá pelas 11h30: o museu fica a 5 min a pé da saída Leste. Uji é a terra do matchá: se quiserem levar, as lojas de chá ficam na rua do templo Byodo-in, a uns 25 min a pé do museu (as lojas de departamento de Osaka também vendem). Depois, voltem na Kintetsu até Tambabashi e façam baldeação pra linha Keihan, que desce direto em Kitahama, a passos do hotel. À noite, Dotonbori é imperdível pra foto no letreiro do Glico Man." },
+            { day: 10, date: "30/11", city: "osaka", title: "História dos Games", activities: ["Nintendo Museum (Uji, 12h)", "Kintetsu + Keihan p/ Osaka Kitahama", "Letreiros de Dotonbori", "Jantar: Hokkyokusei (berço do omurice)"], icon: "🕹️", hotel: "APA Kitahama", details: "Ingresso marcado pras 12h. As malas grandes chegam hoje no hotel de Osaka, então vocês fazem o dia só de mochila. Da Kyoto Station, peguem a linha Kintetsu Kyoto até Ogura (uns 20 min) e cheguem lá pelas 11h30: o museu fica a 5 min a pé da saída Leste. Uji é a terra do matchá: se quiserem levar, as lojas de chá ficam na rua do templo Byodo-in, a uns 25 min a pé do museu (as lojas de departamento de Osaka também vendem). Depois, voltem na Kintetsu até Tambabashi e façam baldeação pra linha Keihan, que desce direto em Kitahama, a passos do hotel. À noite, Dotonbori é imperdível pra foto no letreiro do Glico Man, e hoje é a despedida: o letreiro atual fica aceso pela última vez até a meia-noite de 30/11, e a partir de 01/12 é coberto pra reforma (o novo só chega na primavera de 2027). Deve lotar, então cheguem cedo, logo depois de escurecer." },
             { day: 11, date: "01/12", city: "osaka", title: "Kaiyukan & Universal (meio dia)", activities: ["Kaiyukan (aquário, manhã)", "Captain Line (barco até a USJ)", "USJ a partir das 15h: Hollywood Dream & The Flying Dinosaur", "Hogwarts iluminado + Butterbeer"], icon: "🦈", hotel: "APA Kitahama", details: "O ingresso de 1.5 dia libera a USJ só a partir das 15h, então a manhã é do Kaiyukan, um dos maiores aquários do mundo, com tubarão-baleia no tanque central. Do hotel, metrô até a estação Osakako; cheguem perto das 10h e reservem umas 2h30 pra visita. Comprem o ingresso online com data marcada: o preço varia por dia (adulto ¥2.700 a ¥3.500, e terça costuma ser a faixa mais barata). Almocem no Tempozan Marketplace, ao lado, e peguem o barco Captain Line até o porto da Universal City: 10 min de travessia, ¥900, e dá pra pagar com Suica. Se o mar estiver ruim e o barco não sair, o trem (via Bentencho e Nishikujo) leva uns 30 min. À tarde, foquem no que não está no Express: as montanhas-russas Hollywood Dream e The Flying Dinosaur e a área do Harry Potter com calma. O castelo de Hogwarts iluminado à noite é lindo, e é a hora de provar a Butterbeer. O Super Nintendo World fica pra amanhã, porque a área exige horário marcado e o Express de vocês já garante o das 11h20. Baixem o app oficial da USJ e vinculem os ingressos antes. Na USJ, o adesivo de aniversário vale no mês do aniversário e no seguinte, então a Camila ainda tem direito em dezembro: é só pedir a um funcionário (se ele estiver sem, tentem outro). Puxar conversa com os funcionários, principalmente no Super Nintendo World, também costuma render outros adesivos." },
             { day: 12, date: "02/12", city: "osaka", title: "Universal Studios: Nintendo + Express", activities: ["Manhã: Harry Potter, Minion Mayhem e JAWS ou Jurassic Park (Express)", "Super Nintendo World + Mario Kart (11h20)", "Minion Blast (15h)", "Repetir atrações favoritas"], icon: "🍄", hotel: "APA Kitahama", details: "Os horários marcados do Express não podem atrasar; as atrações sem horário valem uma vez, a qualquer hora do dia. Cheguem na abertura e usem a manhã pras sem horário: Harry Potter and the Forbidden Journey, Minion Mayhem e a escolha entre JAWS ou Jurassic Park (em dezembro o Jurassic molha bastante: levem capa de chuva ou escolham JAWS). Às 11h20, entrem no Super Nintendo World e vão direto pro Mario Kart, que tem janela só até 11h50. Lá dentro dá pra curtir com calma o Yoshi's Adventure, as Power-Up Bands e a área do Donkey Kong (essa montanha-russa não está no Express, então a fila é normal). Às 15h, Minion Blast (janela até 15h30). Tirem print do QR code do Express, como o próprio ingresso recomenda." },
             { day: 13, date: "03/12", city: "osaka", title: "Cyberpunk & Cultura", activities: ["Almoço de kushikatsu em Shinsekai", "Den Den Town (Oeste Akiba)", "Taito Station & Namco", "Hogoken Cafe"], icon: "🤖", hotel: "APA Kitahama", details: "Comecem por Shinsekai, aos pés da torre Tsutenkaku, pro almoço de kushikatsu (espetinhos empanados; regra da casa: nada de molhar duas vezes no molho!). Den Den Town fica a uns 15 min a pé dali. O Hogoken (café de cães resgatados) funciona por ordem de chegada; a unidade de Higashi-Dotonbori fica pertinho de Namba e é pequena, então pode ter uma esperinha. Den Den Town é a Akihabara de Osaka, e os preços de jogos retrô costumam ser um pouco melhores que em Tóquio: na Super Potato e na Jungle, comparem com a wishlist e comprem o que estiver bom, sem esperar a caça final de 06/12." },
             { day: 14, date: "04/12", city: "tokyo", title: "Retrô em Machida & Luzes de Tóquio", activities: ["Despachar Mala p/ Aeroporto", "Shinkansen até Shin-Yokohama", "Machida: Book-Off Super Bazaar & Surugaya", "G.Itoya Ginza (papelaria)", "Marunouchi Illumination (Luzes)"], icon: "🕹️", hotel: "APA Kuramae Ekimae", details: "Despachem as malas grandes pro aeroporto antes de sair do hotel e comprem o Shinkansen só até Shin-Yokohama (sai um pouco mais barato que até Tóquio). De lá, a JR Yokohama Line chega a Machida em uns 20 min: o Book-Off Super Bazaar e as lojas Surugaya de lá estão entre as melhores da região pra retro games, figures e cartas (os preços do Book-Off subiram, então comparem). Levem a mala de lona dobrável. No meio da tarde, Odakyu até Shinjuku (~35 min) e linha Marunouchi até Ginza: a G.Itoya tem 12 andares de papelaria (confiram o horário de fechamento), e a Uniqlo e a Muji gigantes de Ginza ficam ali perto. À noite, a Marunouchi Illumination fica a 10–15 min a pé de Ginza." },
             { day: 15, date: "05/12", city: "tokyo", title: "Ghibli & Caça aos Usados", activities: ["Museu Ghibli (Mitaka)", "Shirohige’s Cream Puff", "Nakano Broadway (Mandarake)", "Hareruya (MTG, Takadanobaba)"], icon: "🎀", hotel: "APA Kuramae Ekimae", details: "Os ingressos de dezembro do Museu Ghibli saem em 10/11 às 10h do Japão (22h de 09/11 no horário de Brasília) e esgotam rápido, ainda mais pra sábado. A Shirohige's Cream Puff (as bombas de creme em formato de Totoro) fica longe do resto, em Setagaya-Daita (linha Odakyu): é um desvio de uns 40 min, então, se o dia apertar, é a primeira a sair. Na volta, o Nakano Broadway fica no caminho (linha JR Chuo): é um labirinto de usados e antiguidades, então reservem tempo pros corredores secundários da Mandarake. Pra fechar, a Hareruya de Magic fica em Takadanobaba, a uns 8 min de Nakano pela linha Tozai do metrô: a loja de Akihabara com esse nome é só de Pokémon. Confiram o horário de funcionamento no site da Hareruya." },
             { day: 16, date: "06/12", city: "tokyo", title: "Akihabara: Caça Final", activities: ["Yellow Submarine (MTG / TCG)", "Card Rush (Pokémon TCG)", "Mandarake Complex (Raridades)", "Super Potato (Retro Games)"], icon: "🃏", hotel: "APA Kuramae Ekimae", details: "Dia de abrir a wishlist (aba Compras & Comida)! Muitas lojas só abrem lá pelas 11h, e aos domingos a Chuo-dori costuma virar calçadão à tarde. É o último dia antes do voo, então os loots vão direto pra mala de lona." },
-            { day: 17, date: "07/12", city: "tokyo", title: "O Último Garimpo", activities: ["Tokyo Character Street (abre às 10h)", "Book-off / Hard-off (se der tempo)", "Retirada das malas em Haneda (Terminal 3)", "Voo às 17h (Haneda)"], icon: "✈️", hotel: "---", details: "Dia curto: o voo sai às 17h, então cheguem em Haneda até as 14h. Além do check-in, vocês ainda vão retirar as malas despachadas no balcão de bagagens do Terminal 3 e pedir o reembolso do tax-free, que na regra nova é feito no aeroporto, com as compras conferidas pela alfândega. A Tokyo Character Street fica no subsolo da Tokyo Station e abre às 10h: ótimo lugar pros últimos ienes. Saiam de lá até umas 13h. Da Tokyo Station, o caminho mais simples é JR até Hamamatsucho e o monotrilho Tokyo Monorail até o Terminal 3 (uns 30 min)." }
+            { day: 17, date: "07/12", city: "tokyo", title: "O Último Garimpo", activities: ["Tokyo Character Street (abre às 10h)", "Book-off / Hard-off (se der tempo)", "Retirada das malas em Haneda (Terminal 3)", "Voo às 17h (Haneda)"], icon: "✈️", hotel: "---", details: "Dia curto: o voo sai às 17h, então cheguem em Haneda até as 14h (o checklist \"Antes de voltar\", na aba Logística, tem tudo pro dia). Além do check-in, vocês ainda vão retirar as malas despachadas no balcão de bagagens do Terminal 3 e pedir o reembolso do tax-free, que na regra nova é feito no aeroporto, com as compras conferidas pela alfândega. A Tokyo Character Street fica no subsolo da Tokyo Station e abre às 10h: ótimo lugar pros últimos ienes. Saiam de lá até umas 13h. Da Tokyo Station, o caminho mais simples é JR até Hamamatsucho e o monotrilho Tokyo Monorail até o Terminal 3 (uns 30 min)." }
         ];
 
         // Plano B pra chuva: só nos dias com passeio ao ar livre (aparece embaixo da dica do dia)
@@ -4059,7 +4074,13 @@ COMO RESPONDER:
         const YEN_REFRESH_MS = 6 * 3600 * 1000;
         let yenRateFetchedAt = 0;
 
+        // O exemplo do campo de reais segue a cotação (¥1.000 em reais), em vez de um valor fixo
+        function atualizarPlaceholderYen() {
+            document.getElementById('brl-input').placeholder = (1000 * yenRate / 100).toFixed(2);
+        }
+
         function showRateInfo() {
+            atualizarPlaceholderYen();
             const el = document.getElementById('rate-info');
             const ts = parseInt(store.getItem('yen_rate_updated'), 10) || yenRateFetchedAt;
             const quando = ts ? new Date(ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
@@ -4534,111 +4555,142 @@ COMO RESPONDER:
         ];
 
         // Lista editável: a versão de vocês fica salva no navegador; sem ela, vale a lista padrão acima
-        function defaultPrepList() {
-            let n = 0;
-            return prepChecklist.map(g => ({ titulo: g.titulo, itens: g.itens.map(([nome, desc]) => ({ id: 'prep' + (++n), nome, desc })) }));
-        }
+        // Checklist da volta (07/12): mesmo funcionamento do "Antes de sair do Brasil"
+        const voltaChecklist = [
+            { titulo: '🧾 Tax-free', itens: [
+                ['Compras tax-free à mão', 'Na regra nova, o reembolso dos 10% é feito no aeroporto, e a alfândega pode pedir pra ver os produtos: deixem as compras tax-free na mala de mão ou por cima na despachada, com os recibos.'],
+                ['Passaporte e lista do tax-free', 'O balcão do reembolso confere pelo passaporte. A lista da aba Compras & Comida ajuda a ver se nada ficou de fora.'],
+                ['Chegar a Haneda até as 14h', 'Dá tempo de retirar as malas, pedir o reembolso, despachar e passar pela imigração com calma (o voo sai às 17h).']
+            ] },
+            { titulo: '🧳 Malas', itens: [
+                ['Retirar as malas no Terminal 3', 'As malas despachadas pela Yamato ficam no balcão de bagagens do Terminal 3: levem o comprovante da entrega.'],
+                ['Pesar as malas', 'Confiram o limite da companhia (peso e número de malas). O balcão de bagagens costuma ter balança.'],
+                ['Facas e tesouras na despachada', 'Facas de Kappabashi, tesouras e ferramentas não passam na mala de mão.'],
+                ['Powerbanks e baterias na mão', 'Nunca na despachada. No voo, ficam com vocês, e não no compartimento de cima.'],
+                ['Líquidos grandes na despachada', 'Na mão, só até 100 ml cada. Saquê, cosméticos e molhos vão na despachada, bem embrulhados.'],
+                ['Figures e cartas protegidas', 'Caixas de figure na mão ou entre as roupas; cartas em toploaders e deckbox.']
+            ] },
+            { titulo: '🇧🇷 Chegada no Brasil', itens: [
+                ['Somar as compras: cota de US$ 1.000', 'Na volta de avião, cada uma pode trazer até US$ 1.000 em compras sem imposto. O que passar paga 50% sobre o excedente.'],
+                ['Declarar na e-DBV se passar da cota', 'A declaração é feita no app ou no site da Receita antes de passar pela alfândega; aí vocês seguem pela fila de "bens a declarar". Guardem as notas.'],
+                ['Comida só industrializada e lacrada', 'Carne, frutas, sementes e comida caseira podem ser apreendidas.']
+            ] },
+            { titulo: '📱 Último dia', itens: [
+                ['Gastar as moedas de iene', 'Moeda não se troca no Brasil: usem nas máquinas de bebida, na Character Street ou no konbini do aeroporto.'],
+                ['Saldo do Suica', 'O Welcome Suica não devolve o saldo: gastem no konbini. O Suica comum pode ser devolvido num guichê da JR (com uma pequena taxa) ou guardado pra próxima viagem.'],
+                ['Check-in online do voo', 'Uns 24 a 48h antes.'],
+                ['Últimas fotos no Álbum', 'Subam as fotos que faltam enquanto ainda têm o wi-fi do hotel.'],
+                ['Religar o chip brasileiro', 'Depois do pouso, pra receber os SMS do banco; o eSIM japonês pode ser apagado.']
+            ] }
+        ];
 
-        function loadPrepList() {
-            try {
-                const saved = JSON.parse(store.getItem('prep_list') || 'null');
-                if (Array.isArray(saved)) return saved;
-            } catch (e) { /* lista corrompida: volta pra padrão */ }
-            return defaultPrepList();
-        }
-
-        let prepList = null;
-        let prepEdit = null; // { g, i } editando um item; { g, i: -1 } adicionando no grupo g
-
-        function savePrepList() {
-            store.setItem('prep_list', JSON.stringify(prepList));
-        }
-
-        function prepForm(nome, desc) {
-            return `<div class="no-print space-y-2 bg-gray-50 border border-gray-200 rounded-xl p-3">
-                <input id="prep-edit-nome" type="text" value="${escAttr(nome)}" placeholder="O que levar ou fazer" onkeydown="if (event.key === 'Enter') savePrepEdit(); if (event.key === 'Escape') { event.stopPropagation(); cancelPrepEdit(); }" class="w-full bg-white border-2 border-gray-800 rounded-lg p-2 text-sm focus:outline-none focus:border-pink-500">
-                <input id="prep-edit-desc" type="text" value="${escAttr(desc)}" placeholder="Detalhe (opcional)" onkeydown="if (event.key === 'Enter') savePrepEdit(); if (event.key === 'Escape') { event.stopPropagation(); cancelPrepEdit(); }" class="w-full bg-white border-2 border-gray-300 rounded-lg p-2 text-xs focus:outline-none focus:border-pink-500">
-                <div class="flex gap-2">
-                    <button onclick="savePrepEdit()" class="bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold rounded-full px-3 py-1">Salvar</button>
-                    <button onclick="cancelPrepEdit()" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">Cancelar</button>
-                </div>
-            </div>`;
-        }
-
-        function renderPrepChecklist() {
-            if (!prepList) prepList = loadPrepList();
-            const saved = getSavedChecks();
-            document.getElementById('prep-list').innerHTML = prepList.map((g, gi) => `
-                <div>
-                    <h4 class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 border-b border-gray-100 pb-1">${g.titulo}</h4>
-                    <div class="space-y-3">${g.itens.map((it, i) => (prepEdit && prepEdit.g === gi && prepEdit.i === i) ? prepForm(it.nome, it.desc) : `
-                        <div class="group flex items-start gap-3">
-                            <input type="checkbox" id="${it.id}" ${saved[it.id] ? 'checked' : ''} class="loot-checkbox prep-check shrink-0 mt-0.5 w-4 h-4 rounded border-gray-300">
-                            <label for="${it.id}" class="flex-1 min-w-0 text-sm text-gray-800 cursor-pointer font-bold">${escAttr(it.nome)}${it.desc ? ` <span class="block text-xs text-gray-500 font-normal mt-0.5">${escAttr(it.desc)}</span>` : ''}</label>
-                            <div class="no-print shrink-0 flex opacity-60 md:opacity-0 md:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
-                                <button onclick="editPrepItem(${gi}, ${i})" title="Editar" aria-label="Editar ${escAttr(it.nome)}" class="text-xs px-1">✏️</button>
-                                <button onclick="removePrepItem(${gi}, ${i})" title="Remover" aria-label="Remover ${escAttr(it.nome)}" class="text-xs px-1">🗑️</button>
-                            </div>
-                        </div>`).join('')}
-                        ${(prepEdit && prepEdit.g === gi && prepEdit.i === -1) ? prepForm('', '')
-                            : `<button onclick="editPrepItem(${gi}, -1)" class="no-print text-xs font-bold text-pink-600 hover:text-pink-500">+ Adicionar item</button>`}
+        // Molde dos checklists editáveis: a lista fica salva (e sincronizada) em cfg.chave,
+        // e as marcações vão pro loot_checks, como as outras checkboxes do guia
+        function criarChecklist(cfg) {
+            const ck = { lista: null, edit: null };
+            const $ = id => document.getElementById(cfg.nome + '-' + id);
+            const chamar = metodo => `checklists.${cfg.nome}.${metodo}`;
+            ck.padrao = () => {
+                let n = 0;
+                return cfg.dados.map(g => ({ titulo: g.titulo, itens: g.itens.map(([nome, desc]) => ({ id: cfg.prefixo + (++n), nome, desc })) }));
+            };
+            ck.carregar = () => {
+                try {
+                    const saved = JSON.parse(store.getItem(cfg.chave) || 'null');
+                    if (Array.isArray(saved)) return saved;
+                } catch (e) { /* lista corrompida: volta pra padrão */ }
+                return ck.padrao();
+            };
+            ck.salvar = () => store.setItem(cfg.chave, JSON.stringify(ck.lista));
+            ck.form = (nome, desc) => {
+                const teclas = `onkeydown="if (event.key === 'Enter') ${chamar('salvarEdicao')}(); if (event.key === 'Escape') { event.stopPropagation(); ${chamar('cancelar')}(); }"`;
+                return `<div class="no-print space-y-2 bg-gray-50 border border-gray-200 rounded-xl p-3">
+                    <input id="${cfg.nome}-edit-nome" type="text" value="${escAttr(nome)}" placeholder="O que levar ou fazer" ${teclas} class="w-full bg-white border-2 border-gray-800 rounded-lg p-2 text-sm focus:outline-none focus:border-pink-500">
+                    <input id="${cfg.nome}-edit-desc" type="text" value="${escAttr(desc)}" placeholder="Detalhe (opcional)" ${teclas} class="w-full bg-white border-2 border-gray-300 rounded-lg p-2 text-xs focus:outline-none focus:border-pink-500">
+                    <div class="flex gap-2">
+                        <button onclick="${chamar('salvarEdicao')}()" class="bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold rounded-full px-3 py-1">Salvar</button>
+                        <button onclick="${chamar('cancelar')}()" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1">Cancelar</button>
                     </div>
-                </div>`).join('');
-            updatePrepProgress();
-            const nome = document.getElementById('prep-edit-nome');
-            if (nome) nome.focus();
+                </div>`;
+            };
+            ck.render = () => {
+                if (!ck.lista) ck.lista = ck.carregar();
+                const saved = getSavedChecks();
+                const ed = ck.edit;
+                $('list').innerHTML = ck.lista.map((g, gi) => `
+                    <div>
+                        <h4 class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 border-b border-gray-100 pb-1">${g.titulo}</h4>
+                        <div class="space-y-3">${g.itens.map((it, i) => (ed && ed.g === gi && ed.i === i) ? ck.form(it.nome, it.desc) : `
+                            <div class="group flex items-start gap-3">
+                                <input type="checkbox" id="${it.id}" ${saved[it.id] ? 'checked' : ''} class="loot-checkbox ${cfg.nome}-check shrink-0 mt-0.5 w-4 h-4 rounded border-gray-300">
+                                <label for="${it.id}" class="flex-1 min-w-0 text-sm text-gray-800 cursor-pointer font-bold">${escAttr(it.nome)}${it.desc ? ` <span class="block text-xs text-gray-500 font-normal mt-0.5">${escAttr(it.desc)}</span>` : ''}</label>
+                                <div class="no-print shrink-0 flex opacity-60 md:opacity-0 md:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                                    <button onclick="${chamar('editar')}(${gi}, ${i})" title="Editar" aria-label="Editar ${escAttr(it.nome)}" class="text-xs px-1">✏️</button>
+                                    <button onclick="${chamar('remover')}(${gi}, ${i})" title="Remover" aria-label="Remover ${escAttr(it.nome)}" class="text-xs px-1">🗑️</button>
+                                </div>
+                            </div>`).join('')}
+                            ${(ed && ed.g === gi && ed.i === -1) ? ck.form('', '')
+                                : `<button onclick="${chamar('editar')}(${gi}, -1)" class="no-print text-xs font-bold text-pink-600 hover:text-pink-500">+ Adicionar item</button>`}
+                        </div>
+                    </div>`).join('');
+                ck.progresso();
+                const nome = $('edit-nome');
+                if (nome) nome.focus();
+            };
+            ck.editar = (g, i) => { ck.edit = { g, i }; ck.render(); };
+            ck.cancelar = () => { ck.edit = null; ck.render(); };
+            ck.salvarEdicao = () => {
+                const nome = $('edit-nome').value.trim();
+                const desc = $('edit-desc').value.trim();
+                if (!nome) { $('edit-nome').focus(); return; }
+                const itens = ck.lista[ck.edit.g].itens;
+                if (ck.edit.i === -1) itens.push({ id: cfg.prefixo + '-' + Date.now().toString(36), nome, desc });
+                else Object.assign(itens[ck.edit.i], { nome, desc });
+                ck.edit = null;
+                ck.salvar();
+                ck.render();
+            };
+            ck.remover = (g, i) => {
+                const it = ck.lista[g].itens[i];
+                if (!confirm(`Remover "${it.nome}" da lista?`)) return;
+                ck.lista[g].itens.splice(i, 1);
+                const saved = getSavedChecks();
+                delete saved[it.id];
+                store.setItem('loot_checks', JSON.stringify(saved));
+                ck.edit = null;
+                ck.salvar();
+                ck.render();
+            };
+            ck.resetar = () => {
+                if (!confirm('Voltar pra lista original? Os itens que vocês adicionaram ou editaram somem.')) return;
+                store.removeItem(cfg.chave);
+                ck.lista = null;
+                ck.edit = null;
+                ck.render();
+            };
+            ck.progresso = () => {
+                const all = document.querySelectorAll('.' + cfg.nome + '-check');
+                const done = [...all].filter(cb => cb.checked).length;
+                $('progress').textContent = !all.length ? '' : done === all.length ? cfg.pronto : `${done} de ${all.length} prontos`;
+                $('bar').style.width = (all.length ? done / all.length * 100 : 0) + '%';
+            };
+            return ck;
         }
 
-        function editPrepItem(g, i) {
-            prepEdit = { g, i };
-            renderPrepChecklist();
-        }
+        const checklists = {
+            prep: criarChecklist({ nome: 'prep', dados: prepChecklist, chave: 'prep_list', prefixo: 'prep', pronto: '🎉 Tudo pronto! Boa viagem!' }),
+            volta: criarChecklist({ nome: 'volta', dados: voltaChecklist, chave: 'volta_list', prefixo: 'volta', pronto: '🎉 Tudo pronto! Boa volta pra casa!' })
+        };
 
-        function cancelPrepEdit() {
-            prepEdit = null;
-            renderPrepChecklist();
-        }
-
-        function savePrepEdit() {
-            const nome = document.getElementById('prep-edit-nome').value.trim();
-            const desc = document.getElementById('prep-edit-desc').value.trim();
-            if (!nome) { document.getElementById('prep-edit-nome').focus(); return; }
-            const itens = prepList[prepEdit.g].itens;
-            if (prepEdit.i === -1) {
-                itens.push({ id: 'prep-' + Date.now().toString(36), nome, desc });
-            } else {
-                Object.assign(itens[prepEdit.i], { nome, desc });
-            }
-            prepEdit = null;
-            savePrepList();
-            renderPrepChecklist();
-        }
-
-        function removePrepItem(g, i) {
-            const it = prepList[g].itens[i];
-            if (!confirm(`Remover "${it.nome}" da lista?`)) return;
-            prepList[g].itens.splice(i, 1);
-            const saved = getSavedChecks();
-            delete saved[it.id];
-            store.setItem('loot_checks', JSON.stringify(saved));
-            prepEdit = null;
-            savePrepList();
-            renderPrepChecklist();
-        }
-
-        function resetPrepList() {
-            if (!confirm('Voltar pra lista original? Os itens que vocês adicionaram ou editaram somem.')) return;
-            store.removeItem('prep_list');
-            prepList = null;
-            prepEdit = null;
-            renderPrepChecklist();
-        }
-
+        // Nomes antigos do checklist do Brasil, usados nos botões e na sincronização
+        const renderPrepChecklist = () => checklists.prep.render();
+        const editPrepItem = (g, i) => checklists.prep.editar(g, i);
+        const cancelPrepEdit = () => checklists.prep.cancelar();
+        const savePrepEdit = () => checklists.prep.salvarEdicao();
+        const removePrepItem = (g, i) => checklists.prep.remover(g, i);
+        const resetPrepList = () => checklists.prep.resetar();
         function updatePrepProgress() {
-            const all = document.querySelectorAll('.prep-check');
-            const done = [...all].filter(cb => cb.checked).length;
-            document.getElementById('prep-progress').textContent = !all.length ? '' : done === all.length ? '🎉 Tudo pronto! Boa viagem!' : `${done} de ${all.length} prontos`;
-            document.getElementById('prep-bar').style.width = (all.length ? done / all.length * 100 : 0) + '%';
+            Object.values(checklists).forEach(c => { if (c.lista) c.progresso(); });
         }
 
         // Checklists com memória: o que for marcado fica salvo no navegador
@@ -5006,7 +5058,7 @@ COMO RESPONDER:
         // Com o login do Álbum, os checklists, a wishlist, o diário de comidas, as reservas e o
         // tax-free ficam num documento só do Firestore (sync/viagem) e se espelham nos dois celulares.
         // Cada chave guarda o mesmo texto JSON que o navegador guarda; vale a última alteração.
-        const SYNC_KEYS = ['loot_checks', 'prep_list', 'food_custom', 'card_wishlist', 'resv_checks', 'taxfree_list'];
+        const SYNC_KEYS = ['loot_checks', 'prep_list', 'volta_list', 'food_custom', 'card_wishlist', 'resv_checks', 'taxfree_list'];
         const SYNC_MAPAS = ['loot_checks', 'resv_checks'];   // marcações: no primeiro login, junta as duas
         let syncUnsub = null;
         let syncPronto = false;
@@ -5049,7 +5101,7 @@ COMO RESPONDER:
                     if (SYNC_MAPAS.includes(k)) {
                         junto = { ...r };
                         Object.keys(l).forEach(id => { if (l[id]) junto[id] = true; });
-                    } else if (Array.isArray(l) && Array.isArray(r) && k !== 'prep_list') {
+                    } else if (Array.isArray(l) && Array.isArray(r) && !['prep_list', 'volta_list'].includes(k)) {
                         const vistos = new Set(r.map(x => JSON.stringify(x)));
                         junto = r.concat(l.filter(x => !vistos.has(JSON.stringify(x))));
                     } else return;
@@ -5105,9 +5157,7 @@ COMO RESPONDER:
         }
 
         function redesenharSincronizados() {
-            prepList = null;
-            prepEdit = null;
-            renderPrepChecklist();
+            Object.values(checklists).forEach(c => { c.lista = null; c.edit = null; c.render(); });
             loadFoodCustom();
             syncFoodIdeas();
             foodEdit = null;
@@ -5435,6 +5485,7 @@ COMO RESPONDER:
             renderPhraseList('med-phrases', medPhrases);
             renderPhraseList('sos-quick-phrases', emergencyPhrases);
             renderPrepChecklist();
+            checklists.volta.render();
             loadFoodCustom();
             syncFoodIdeas();
             renderFoodCustom();
@@ -5451,6 +5502,7 @@ COMO RESPONDER:
             });
             updatePrepProgress();
             autoRefreshYenRate();
+            atualizarPlaceholderYen();
             syncThemeBtn();
             initSamsungTip();
             initApp();
