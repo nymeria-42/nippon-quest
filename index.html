@@ -10,7 +10,7 @@
     <meta name="robots" content="noindex, nofollow">
     <!-- Instalar como app (só no site: manifest, ícones e sw.js ficam no repositório, ao lado do index.html) -->
     <!-- Versão do guia: o script de deploy grava a data e hora (AAAAMMDDhhmmss); o sw.js só troca pela mais nova -->
-    <meta name="nq-versao" content="20261118180401">
+    <meta name="nq-versao" content="20261118195055">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e63946">
     <link rel="icon" type="image/png" href="icon-192.png">
@@ -487,7 +487,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         html.dark .bg-gray-50, html.dark .bg-gray-100, html.dark .bg-gray-50\/50 { background-color: #1f2130 !important; }
         html.dark .bg-pink-50, html.dark .bg-pink-50\/50, html.dark .bg-blue-50, html.dark .bg-blue-50\/50,
         html.dark .bg-green-50, html.dark .bg-green-50\/50, html.dark .bg-purple-50\/50, html.dark .bg-orange-50\/50,
-        html.dark .bg-yellow-50 { background-color: #21222f !important; }
+        html.dark .bg-yellow-50, html.dark .bg-sky-50, html.dark .bg-emerald-50 { background-color: #21222f !important; }
         html.dark .text-gray-800, html.dark .text-gray-700 { color: #ecebf7 !important; }
         html.dark .text-gray-600, html.dark .text-gray-500 { color: #a8acc7 !important; }
         html.dark .text-green-700 { color: #86efac !important; }
@@ -498,7 +498,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         html.dark .text-red-700 { color: #fca5a5 !important; }
         html.dark .text-blue-800 { color: #bfdbfe !important; }
         html.dark .border-gray-100, html.dark .border-gray-200, html.dark .border-pink-50, html.dark .border-pink-100,
-        html.dark .border-blue-100, html.dark .border-green-100, html.dark .border-orange-100,
+        html.dark .border-blue-100, html.dark .border-green-100, html.dark .border-sky-100, html.dark .border-emerald-100, html.dark .border-orange-100,
         html.dark .border-purple-100, html.dark .border-yellow-200, html.dark .border-green-200 { border-color: #3b3e52 !important; }
         html.dark .border-gray-800 { border-color: #565a75 !important; }
         html.dark .pop { border-color: #565a75; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45); }
@@ -883,6 +883,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div class="no-print flex flex-wrap gap-2 mb-8">
                 <button onclick="irPara('sec-taxfree')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🧾 Tax-free</button>
                 <button onclick="irPara('sec-wishlist')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🎯 Wishlist</button>
+                <button onclick="irPara('sec-jogos-mesa')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🎲 Jogos de mesa</button>
                 <button onclick="irPara('sec-japao')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🗾 Só no Japão</button>
                 <button onclick="irPara('sec-eletronicos')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🎧 Eletrônicos</button>
                 <button onclick="irPara('sec-geek')" class="text-xs font-bold border-2 border-gray-800 text-gray-800 rounded-full px-3 py-1 hover:border-pink-500 hover:text-pink-600 active:scale-95 transition">🃏 Caça geek</button>
@@ -1041,6 +1042,18 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <div id="wl-filters" class="flex flex-wrap gap-2 mb-3"></div>
                 <div id="wl-list" class="space-y-2"></div>
                 <p id="wl-total" class="text-[11px] text-gray-500 mt-3"></p>
+            </div>
+
+            <!-- JOGOS DE MESA SEM IDIOMA: sugestões que dá pra jogar sem ler japonês (o botão põe na wishlist) -->
+            <div id="sec-jogos-mesa" class="scroll-mt-24 pop mt-8 bg-white p-6 md:p-8">
+                <h3 class="text-xl font-bold text-emerald-600 flex items-center gap-2"><span>🎲</span> Jogos de mesa sem idioma</h3>
+                <p class="text-xs text-gray-500 mt-1 mb-5">Jogos que funcionam só com ícones e números (ou com manual em inglês na caixa): a edição japonesa serve igualzinho. O que já estiver na wishlist aparece marcado.</p>
+                <div id="jogos-mesa-list" class="grid sm:grid-cols-2 gap-3 mb-5"></div>
+                <ul class="text-xs text-gray-600 space-y-2 leading-relaxed bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
+                    <li>• <strong>Onde:</strong> Yellow Submarine (06/12, já no roteiro), Yodobashi Akiba (andar de brinquedos), Kiddy Land de Harajuku (23/11), Tokyu Hands e Loft.</li>
+                    <li>• <strong>Antes de comprar:</strong> virem a caixa e procurem o manual em inglês (英語ルール) ou vejam se as cartas só têm ícones e números. Se tiver texto nas cartas, é jogo de ler.</li>
+                    <li>• <strong>Tax-free:</strong> na Yodobashi, os jogos somam com o resto das compras do dia pra chegar aos ¥5.000.</li>
+                </ul>
             </div>
 
             <!-- ELETRÔNICOS: o que costuma valer a pena lá, tudo abaixo de ~R$ 800 -->
@@ -2647,9 +2660,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
             renderFoodPicker();
         }
 
-        function removeFoodItem(id) {
+        async function removeFoodItem(id) {
             const f = foodCustom.find(x => x.id === id);
-            if (!f || !confirm(`Remover "${f.nome}" do diário?`)) return;
+            if (!f || !(await perguntar({ titulo: "Remover do diário?", texto: `"${f.nome}" sai do diário de comidas.`, ok: "Remover" }))) return;
             foodCustom = foodCustom.filter(x => x.id !== id);
             const saved = getSavedChecks();
             delete saved[id];
@@ -3636,6 +3649,7 @@ COMO RESPONDER:
                 sel.innerHTML = Object.entries(wishCats).map(([k, c]) => `<option value="${k}">${c.icon} ${c.label}</option>`).join('');
             }
 
+            renderJogosMesa();
             const list = getWishlist();
             const counts = {};
             list.forEach(w => { counts[w.cat] = (counts[w.cat] || 0) + 1; });
@@ -3674,6 +3688,39 @@ COMO RESPONDER:
             totalEl.textContent = sum
                 ? `Se comprarem tudo o que falta (${pending.length} ${pending.length === 1 ? 'item' : 'itens'} com preço) no valor máximo: ${fmtYen(sum)} ≈ ${fmtBrl(sum)}.`
                 : '';
+        }
+
+        // Jogos de mesa sem idioma. chaves: pedaços do nome que contam como "já está na wishlist"
+        const jogosMesa = [
+            { nome: 'Hanamikoji', quem: 'Só pra 2', onde: 'Yellow Submarine', chaves: ['hanamikoji', '花見小路'], desc: 'Duelo de cartas com tema de gueixas, em uns 15 minutos. Só ícones: perfeito pra jogar as duas.' },
+            { nome: 'Tokyo Highway', quem: '2 a 4', onde: 'Yellow Submarine', chaves: ['tokyo highway', 'トーキョーハイウェイ'], desc: 'Jogo de destreza japonês: vocês montam rodovias elevadas com palitos e carrinhos. Fica lindo na mesa e é ótimo a dois.' },
+            { nome: 'Dobutsu Shogi', quem: 'Só pra 2', onde: 'Kiddy Land ou Yodobashi', chaves: ['dobutsu', 'どうぶつしょうぎ', 'animal shogi'], desc: 'O shogi infantil num tabuleiro 3×4, com bichinhos. As peças têm setinhas mostrando pra onde andam, então dá pra jogar sem saber shogi.' },
+            { nome: 'Hanafuda da Nintendo', quem: '2 (Koi-Koi)', onde: 'Nintendo TOKYO', chaves: ['hanafuda', '花札', 'koi-koi', 'koikoi'], desc: 'O baralho de flores com que a Nintendo começou, antes dos videogames. Tem versão com arte do Mario. Procurem na Nintendo TOKYO (23/11) e na loja do Nintendo Museum (30/11).' },
+            { nome: 'Scout (Oink Games)', quem: '2 a 5', onde: 'Yellow Submarine ou Yodobashi', chaves: ['scout'], desc: 'Jogo de cartas só com números, com variante oficial pra 2. Caixinha pequena da Oink Games, ótima pra mala.' },
+            { nome: 'Deep Sea Adventure (Oink Games)', quem: '2 a 6', onde: 'Yellow Submarine ou Yodobashi', chaves: ['deep sea', '海底探険', 'kaitei'], desc: 'Mergulhadores dividindo o mesmo tanque de ar. Melhor com 3 ou mais: pra jogar com os amigos no Brasil.' }
+        ];
+
+        function renderJogosMesa() {
+            const el = document.getElementById('jogos-mesa-list');
+            if (!el) return;
+            const nomes = getWishlist().map(w => (w.name || '').toLowerCase());
+            el.innerHTML = jogosMesa.map((j, i) => {
+                const ja = nomes.some(n => j.chaves.some(c => n.includes(c.toLowerCase())));
+                return `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-3 flex flex-col">
+                    <p class="text-sm font-bold text-gray-800">${j.nome} <span class="text-[11px] font-normal text-gray-500">· ${j.quem}</span></p>
+                    <p class="text-xs text-gray-600 mt-1 leading-relaxed flex-1">${j.desc}</p>
+                    <div class="no-print mt-2">${ja
+                        ? '<span class="text-[11px] font-bold text-emerald-600">✓ Já na wishlist</span>'
+                        : `<button onclick="addJogoMesa(${i})" class="text-[11px] font-bold border-2 border-gray-800 text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-full px-3 py-1">+ Wishlist</button>`}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function addJogoMesa(i) {
+            const j = jogosMesa[i];
+            const list = getWishlist();
+            list.push({ name: j.nome, cat: 'jogos', where: j.onde, price: '', found: false });
+            saveWishlist(list);
         }
 
         function addWishlist() {
@@ -4703,9 +4750,9 @@ COMO RESPONDER:
                 ck.salvar();
                 ck.render();
             };
-            ck.remover = (g, i) => {
+            ck.remover = async (g, i) => {
                 const it = ck.lista[g].itens[i];
-                if (!confirm(`Remover "${it.nome}" da lista?`)) return;
+                if (!(await perguntar({ titulo: "Remover da lista?", texto: `"${it.nome}" sai do checklist.`, ok: "Remover" }))) return;
                 ck.lista[g].itens.splice(i, 1);
                 const saved = getSavedChecks();
                 delete saved[it.id];
@@ -4714,8 +4761,8 @@ COMO RESPONDER:
                 ck.salvar();
                 ck.render();
             };
-            ck.resetar = () => {
-                if (!confirm('Voltar pra lista original? Os itens que vocês adicionaram ou editaram somem.')) return;
+            ck.resetar = async () => {
+                if (!(await perguntar({ titulo: "Voltar pra lista original?", texto: "Os itens que vocês adicionaram ou editaram somem.", ok: "Voltar pra original" }))) return;
                 store.removeItem(cfg.chave);
                 ck.lista = null;
                 ck.edit = null;
@@ -5094,7 +5141,7 @@ COMO RESPONDER:
         }
 
         async function apagarFoto() {
-            if (!fotoAberta || !confirm('Apagar esta foto do álbum? (O original no celular continua lá.)')) return;
+            if (!fotoAberta || !(await perguntar({ titulo: "Apagar esta foto do álbum?", texto: "O original no celular continua lá.", ok: "Apagar" }))) return;
             const id = fotoAberta.id;
             try {
                 const lote = fb.fsM.writeBatch(fb.db);
@@ -5344,10 +5391,10 @@ COMO RESPONDER:
             renderTaxFree();
         }
 
-        function removeTaxFree(id) {
+        async function removeTaxFree(id) {
             const lista = getTaxFree();
             const item = lista.find(x => x.id === id);
-            if (!item || !confirm(`Tirar "${item.loja}" da lista do tax-free?`)) return;
+            if (!item || !(await perguntar({ titulo: "Tirar do tax-free?", texto: `"${item.loja}" sai da lista do tax-free.`, ok: "Tirar" }))) return;
             store.setItem('taxfree_list', JSON.stringify(lista.filter(x => x.id !== id)));
             renderTaxFree();
         }
@@ -5499,6 +5546,32 @@ COMO RESPONDER:
         }
 
         let toastTimer = null;
+        // Janela de confirmação no lugar do confirm() do navegador: Cancelar à esquerda, a ação à direita
+        function perguntar(op) {
+            return new Promise(ok => {
+                const fundo = document.createElement("div");
+                fundo.className = "no-print fixed inset-0 z-[200] flex items-center justify-center p-5";
+                fundo.style.background = "rgba(40,20,40,.55)";
+                const caixa = document.createElement("div");
+                caixa.className = "pop bg-white w-full max-w-sm p-5";
+                caixa.setAttribute("role", "alertdialog"); caixa.setAttribute("aria-modal", "true");
+                const t = document.createElement("h3"); t.className = "text-lg font-black text-gray-800 mb-1"; t.textContent = op.titulo;
+                const p = document.createElement("p"); p.className = "text-sm text-gray-600 mb-4"; p.textContent = op.texto || "";
+                const acoes = document.createElement("div"); acoes.className = "grid grid-cols-2 gap-2";
+                const nao = document.createElement("button"); nao.type = "button"; nao.textContent = op.cancelar || "Cancelar";
+                nao.className = "rounded-xl py-2.5 text-sm font-bold bg-pink-50 text-pink-700 border-2 border-pink-200";
+                const sim = document.createElement("button"); sim.type = "button"; sim.textContent = op.ok || "Confirmar";
+                sim.className = "rounded-xl py-2.5 text-sm font-bold text-white bg-red-500";
+                acoes.append(nao, sim); caixa.append(t, p, acoes); fundo.appendChild(caixa);
+                const fim = v => { document.removeEventListener("keydown", tecla, true); fundo.remove(); ok(v); };
+                const tecla = e => { if (e.key === "Escape") { e.stopPropagation(); fim(false); } };
+                nao.onclick = () => fim(false); sim.onclick = () => fim(true);
+                fundo.onclick = e => { if (e.target === fundo) fim(false); };
+                document.addEventListener("keydown", tecla, true);
+                document.body.appendChild(fundo); sim.focus();
+            });
+        }
+
         function mostrarToast(texto) {
             const t = document.getElementById('foto-toast');
             t.textContent = texto;
